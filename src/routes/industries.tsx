@@ -1,0 +1,47 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Section, CtaBanner } from "@/components/site/section";
+import { industries } from "@/lib/site-data";
+
+export const Route = createFileRoute("/industries")({
+  head: () => ({
+    meta: [
+      { title: "Industries We Serve — Healthcare, SaaS, E-commerce & More | GetOurSEO" },
+      { name: "description", content: "Digital marketing expertise across healthcare, real estate, e-commerce, SaaS, finance, education, travel, restaurants, law, manufacturing and more." },
+      { property: "og:title", content: "Industries — GetOurSEO" },
+      { property: "og:description", content: "40+ industries served across 6 continents." },
+      { property: "og:url", content: "/industries" },
+    ],
+    links: [{ rel: "canonical", href: "/industries" }],
+  }),
+  component: Industries,
+});
+
+function Industries() {
+  return (
+    <>
+      <section className="py-20 md:py-28 bg-[color:var(--surface)]">
+        <div className="container-x max-w-4xl">
+          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Industries</span>
+          <h1 className="mt-6 text-4xl md:text-6xl font-bold font-display leading-tight">40+ industries. <span className="text-gradient-brand">One growth engine.</span></h1>
+          <p className="mt-6 text-lg text-muted-foreground max-w-2xl">Sector-specific playbooks tuned for the buyer behavior, regulations and economics of your industry.</p>
+        </div>
+      </section>
+
+      <Section>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {industries.map(({ slug, name, icon: Icon, blurb }) => (
+            <div key={slug} className="rounded-2xl border bg-card p-6 hover:shadow-lg hover:-translate-y-0.5 transition">
+              <div className="h-11 w-11 grid place-items-center rounded-xl bg-brand-soft text-brand">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-semibold text-lg">{name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{blurb}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <CtaBanner />
+    </>
+  );
+}

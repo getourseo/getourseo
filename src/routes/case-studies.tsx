@@ -1,0 +1,63 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Section, CtaBanner } from "@/components/site/section";
+import { caseStudies } from "@/lib/site-data";
+
+export const Route = createFileRoute("/case-studies")({
+  head: () => ({
+    meta: [
+      { title: "Case Studies — Real Growth Results | GetOurSEO" },
+      { name: "description", content: "See how GetOurSEO helped SaaS, DTC, healthcare, legal and enterprise brands drive traffic, pipeline and revenue with data-driven marketing." },
+      { property: "og:title", content: "Case Studies — GetOurSEO" },
+      { property: "og:description", content: "Real clients, real revenue, real results." },
+      { property: "og:url", content: "/case-studies" },
+    ],
+    links: [{ rel: "canonical", href: "/case-studies" }],
+  }),
+  component: CaseStudies,
+});
+
+function CaseStudies() {
+  return (
+    <>
+      <section className="py-20 md:py-28 bg-[color:var(--surface)]">
+        <div className="container-x max-w-4xl">
+          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Case studies</span>
+          <h1 className="mt-6 text-4xl md:text-6xl font-bold font-display leading-tight">Real clients. <span className="text-gradient-brand">Real revenue.</span></h1>
+          <p className="mt-6 text-lg text-muted-foreground">A snapshot of the growth stories we've built with clients across industries and continents.</p>
+        </div>
+      </section>
+
+      <Section>
+        <div className="grid md:grid-cols-2 gap-6">
+          {caseStudies.map((c) => (
+            <article key={c.slug} className="group rounded-3xl border bg-card overflow-hidden hover:shadow-xl transition">
+              <div className="h-48 gradient-brand relative flex items-end p-6">
+                <div>
+                  <div className="text-white/70 text-xs uppercase tracking-widest">{c.industry}</div>
+                  <div className="text-white font-display font-bold text-2xl mt-1">{c.client}</div>
+                </div>
+              </div>
+              <div className="p-6">
+                <div className="text-xs uppercase text-muted-foreground tracking-widest font-semibold">Challenge</div>
+                <p className="mt-1 text-sm">{c.challenge}</p>
+                <div className="mt-4 text-xs uppercase text-muted-foreground tracking-widest font-semibold">Result</div>
+                <p className="mt-1 font-semibold">{c.result}</p>
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {c.metrics.map((m) => (
+                    <div key={m.k} className="rounded-xl bg-brand-soft p-3 text-center">
+                      <div className="text-lg font-bold text-brand">{m.v}</div>
+                      <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-0.5">{m.k}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <CtaBanner />
+    </>
+  );
+}

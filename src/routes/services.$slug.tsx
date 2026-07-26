@@ -59,7 +59,7 @@ function ServicePage() {
 
       <Section eyebrow="Benefits" title="Why this matters">
         <div className="grid md:grid-cols-2 gap-4">
-          {details.benefits.map((b) => (
+          {details.benefits.map((b: string) => (
             <div key={b} className="flex gap-3 items-start rounded-xl border bg-card p-5">
               <CheckCircle2 className="h-5 w-5 text-cta shrink-0 mt-0.5" />
               <p className="text-sm">{b}</p>
@@ -75,7 +75,7 @@ function ServicePage() {
             <h2 className="mt-4 text-3xl md:text-4xl font-bold font-display">Deliverables</h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {details.deliverables.map((d) => (
+            {details.deliverables.map((d: string) => (
               <div key={d} className="rounded-xl bg-white border p-4 text-sm flex gap-2 items-start">
                 <span className="text-accent">◆</span> {d}
               </div>
@@ -86,7 +86,7 @@ function ServicePage() {
 
       <Section eyebrow="Process" title="How we deliver">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {details.process.map((p, i) => (
+          {details.process.map((p: { title: string; desc: string }, i: number) => (
             <div key={p.title} className="rounded-2xl border bg-card p-6 relative overflow-hidden">
               <span className="absolute -top-4 -right-2 text-7xl font-black font-display text-brand/5">0{i + 1}</span>
               <div className="text-sm font-semibold text-accent">Step 0{i + 1}</div>
@@ -101,7 +101,7 @@ function ServicePage() {
         <div className="container-x max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-bold font-display">FAQs</h2>
           <Accordion type="single" collapsible className="w-full mt-6">
-            {details.faqs.map((f, i) => (
+            {details.faqs.map((f: { q: string; a: string }, i: number) => (
               <AccordionItem key={i} value={`i${i}`}>
                 <AccordionTrigger className="text-left font-semibold">{f.q}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>

@@ -12,8 +12,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { name: "description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { property: "og:title", content: "GetOurSEO — Rank Higher. Grow Faster." },
-      { property: "og:description", content: "Data-driven SEO, ads, websites and growth for ambitious brands worldwide." },
+      { property: "og:title", content: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
+      { property: "og:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],

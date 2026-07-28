@@ -79,6 +79,358 @@ export const caseStudies = [
   { slug: "law-firm-local-authority", client: "Halden & Ross Legal", industry: "Law", challenge: "Compete with national firms on local intent.", result: "#1 rankings for 34 high-intent keywords.", metrics: [{ k: "Leads", v: "+540%" }, { k: "Cases Signed", v: "+220%" }, { k: "Cost/Lead", v: "-63%" }] },
 ];
 
+export type CaseStudyDetail = {
+  tagline: string;
+  duration: string;
+  services: string[];
+  region: string;
+  overview: string;
+  challenge: string[];
+  strategy: { title: string; desc: string }[];
+  execution: string[];
+  results: string[];
+  timeline: { month: string; traffic: number; conversions: number }[];
+  channelSplit: { label: string; value: number }[];
+  screenshots: { title: string; caption: string }[];
+  testimonial: { quote: string; name: string; role: string };
+};
+
+export const caseStudyDetails: Record<string, CaseStudyDetail> = {
+  "saas-organic-growth": {
+    tagline: "From flat organic to a compounding pipeline engine.",
+    duration: "9 months",
+    services: ["SEO", "Content Marketing", "CRO"],
+    region: "North America + EMEA",
+    overview: "NimbusOps, a mid-market DevOps SaaS, was stuck at ~18k monthly organic visits with a shrinking share of voice against well-funded competitors. We rebuilt their topical map, shipped 60+ SEO-briefed articles, and re-architected product and solution pages around intent.",
+    challenge: [
+      "Flat organic traffic for 4 quarters despite content investment.",
+      "Rising paid CAC eating into gross margin.",
+      "Thin topical authority against 3 well-funded competitors.",
+      "Product pages targeting brand terms only, missing bottom-funnel intent.",
+    ],
+    strategy: [
+      { title: "Topical Authority", desc: "Mapped 14 pillar clusters covering the full buyer journey — problem-aware to product-aware." },
+      { title: "Programmatic Pages", desc: "Launched 240+ integration and comparison pages targeting long-tail commercial intent." },
+      { title: "Digital PR", desc: "Earned links from TechCrunch, InfoQ and DevOps.com through original research reports." },
+      { title: "On-page CRO", desc: "Rebuilt solution pages with intent-matched CTAs and social proof modules." },
+    ],
+    execution: [
+      "Full technical audit + Core Web Vitals remediation (LCP 3.8s → 1.6s).",
+      "Schema markup deployed across product, article and FAQ templates.",
+      "60 long-form articles authored by subject-matter experts.",
+      "Internal linking overhaul across 900+ URLs using a hub-and-spoke model.",
+      "Backlink acquisition via data studies, expert roundups and podcast placements.",
+    ],
+    results: [
+      "+312% organic traffic in 9 months (18k → 74k monthly sessions).",
+      "+248% MQLs from organic at 41% lower blended CAC.",
+      "4.1x sales pipeline attributed to organic + content channels.",
+      "Top 3 rankings for 187 commercial-intent keywords.",
+      "Domain rating grew from 42 → 61.",
+    ],
+    timeline: [
+      { month: "M1", traffic: 18, conversions: 22 },
+      { month: "M2", traffic: 21, conversions: 28 },
+      { month: "M3", traffic: 27, conversions: 39 },
+      { month: "M4", traffic: 34, conversions: 48 },
+      { month: "M5", traffic: 41, conversions: 55 },
+      { month: "M6", traffic: 52, conversions: 63 },
+      { month: "M7", traffic: 60, conversions: 68 },
+      { month: "M8", traffic: 68, conversions: 72 },
+      { month: "M9", traffic: 74, conversions: 77 },
+    ],
+    channelSplit: [
+      { label: "Organic Search", value: 62 },
+      { label: "Direct", value: 18 },
+      { label: "Referral", value: 12 },
+      { label: "Social", value: 8 },
+    ],
+    screenshots: [
+      { title: "GSC Performance", caption: "9-month impressions and clicks curve from Search Console." },
+      { title: "Rankings Dashboard", caption: "Top-3 keyword coverage across the tracked cluster set." },
+      { title: "Pipeline Report", caption: "Organic-attributed pipeline in HubSpot, month over month." },
+    ],
+    testimonial: {
+      quote: "GetOurSEO transformed our organic channel from an afterthought into our #1 pipeline source. Genuinely strategic, not just executional.",
+      name: "Priya Nair", role: "Head of Growth, NimbusOps",
+    },
+  },
+  "dtc-scale-meta-google": {
+    tagline: "Scaled a DTC brand from $50k to $310k/mo — profitably.",
+    duration: "6 months",
+    services: ["Paid Media", "Creative", "CRO"],
+    region: "US + UK",
+    overview: "Sable & Co. had product-market fit but couldn't crack the $50k/mo ceiling without ROAS collapsing. We rebuilt account structure, launched a creative testing engine, and layered a full-funnel measurement stack.",
+    challenge: [
+      "ROAS crashed every time spend crossed $50k/mo.",
+      "One over-reliant hero creative running for 90+ days.",
+      "No incrementality view — attribution disagreements across platforms.",
+      "Landing pages built for desktop; 78% of traffic was mobile.",
+    ],
+    strategy: [
+      { title: "Account Restructure", desc: "Consolidated 40 ad sets into a broad + Advantage+ core with clean CBO." },
+      { title: "Creative Engine", desc: "Shipped 12 net-new concepts per week across UGC, static and motion." },
+      { title: "Full-Funnel Measurement", desc: "Deployed server-side tracking + Northbeam for incrementality clarity." },
+      { title: "LP + Offer Testing", desc: "Redesigned mobile-first PDPs with a 6-week test roadmap." },
+    ],
+    execution: [
+      "Meta CAPI + server-side GTM live in week 2.",
+      "New PDPs launched with A/B test on above-the-fold layout.",
+      "Weekly creative sprints producing 48 assets/month.",
+      "Google Performance Max split by product margin tiers.",
+      "Email + SMS flows synced to paid audiences for post-purchase LTV.",
+    ],
+    results: [
+      "Ad spend scaled from $50k → $310k monthly (6.2x).",
+      "Blended ROAS held at 4.2x through scale.",
+      "AOV lifted from $68 → $80 via bundle offers (+18%).",
+      "New customer CAC reduced 27% despite scale.",
+      "MER improved from 2.9x → 4.0x.",
+    ],
+    timeline: [
+      { month: "M1", traffic: 50, conversions: 35 },
+      { month: "M2", traffic: 88, conversions: 62 },
+      { month: "M3", traffic: 140, conversions: 98 },
+      { month: "M4", traffic: 200, conversions: 148 },
+      { month: "M5", traffic: 260, conversions: 198 },
+      { month: "M6", traffic: 310, conversions: 245 },
+    ],
+    channelSplit: [
+      { label: "Meta Ads", value: 55 },
+      { label: "Google Ads", value: 30 },
+      { label: "TikTok", value: 10 },
+      { label: "Email/SMS", value: 5 },
+    ],
+    screenshots: [
+      { title: "Meta Ads Manager", caption: "$310k spend at 4.2 ROAS, weekly view." },
+      { title: "Northbeam Dashboard", caption: "Incrementality-adjusted channel ROAS." },
+      { title: "Shopify Sales", caption: "Revenue trajectory over 6 months." },
+    ],
+    testimonial: {
+      quote: "The team scaled our paid accounts from $50k to $310k/mo without breaking ROAS. Rare combination of creative and analytical.",
+      name: "Daniel Whitfield", role: "Founder, Sable & Co.",
+    },
+  },
+  "local-clinic-google-maps": {
+    tagline: "From invisible to #1 in the Google local pack — across 4 cities.",
+    duration: "5 months",
+    services: ["Local SEO", "Reputation", "GBP"],
+    region: "India (multi-city)",
+    overview: "BrightSmile Dental operated 4 clinics but wasn't ranking in the Maps 3-pack for any of them. We optimized GBP profiles, built local citations, and launched a compliant review generation flow that 5x'd review volume.",
+    challenge: [
+      "Zero Maps visibility across 4 cities despite 8+ years in business.",
+      "Inconsistent NAP across 90+ directories.",
+      "Under 20 reviews per location, no active review flow.",
+      "Website not location-segmented.",
+    ],
+    strategy: [
+      { title: "GBP Optimization", desc: "Rebuilt every profile with correct categories, services, photos and weekly posts." },
+      { title: "Citation Cleanup", desc: "Fixed NAP across 120 directories and built 40 new local citations." },
+      { title: "Review Engine", desc: "Automated post-appointment SMS asking for reviews, fully compliance-safe." },
+      { title: "Location Pages", desc: "Launched city-specific service pages with schema markup." },
+    ],
+    execution: [
+      "GBP audit + full rebuild across all 4 profiles.",
+      "Geo-grid rank tracking deployed for 60 keywords per location.",
+      "Review generation SMS flow live in week 3.",
+      "12 city-specific blog articles.",
+      "Local link building via community sponsorships and press.",
+    ],
+    results: [
+      "Top 3-pack in 87% of tracked local keywords.",
+      "Calls from GBP up 412% across 4 clinics.",
+      "Direction requests up 380% quarter over quarter.",
+      "Reviews grew 5x (average rating 4.8★).",
+      "New patient bookings up 214%.",
+    ],
+    timeline: [
+      { month: "M1", traffic: 12, conversions: 18 },
+      { month: "M2", traffic: 22, conversions: 34 },
+      { month: "M3", traffic: 41, conversions: 62 },
+      { month: "M4", traffic: 58, conversions: 84 },
+      { month: "M5", traffic: 72, conversions: 96 },
+    ],
+    channelSplit: [
+      { label: "Google Maps", value: 58 },
+      { label: "Local Organic", value: 26 },
+      { label: "Direct", value: 10 },
+      { label: "Referral", value: 6 },
+    ],
+    screenshots: [
+      { title: "Geo-Grid Rankings", caption: "3-pack coverage across each clinic's service area." },
+      { title: "GBP Insights", caption: "Calls, direction requests and website clicks by location." },
+      { title: "Reviews Growth", caption: "Review volume and rating trajectory." },
+    ],
+    testimonial: {
+      quote: "We went from invisible on Maps to owning the local pack in 4 cities. Calls have never been higher.",
+      name: "Aarav Mehta", role: "Marketing Director, BrightSmile",
+    },
+  },
+  "b2b-linkedin-pipeline": {
+    tagline: "$1.9M enterprise pipeline in 4 months via LinkedIn + ABM.",
+    duration: "4 months",
+    services: ["LinkedIn Ads", "ABM", "Content"],
+    region: "US + UK",
+    overview: "Axon Analytics needed enterprise pipeline fast to hit a Series B milestone. We built a tight ABM motion targeting 340 accounts, combining LinkedIn ads, executive content and personalized outbound.",
+    challenge: [
+      "Board pressure to show enterprise pipeline within 90 days.",
+      "SDR team burning list without air cover.",
+      "No content library speaking to CFO/VP Finance personas.",
+      "Attribution invisible — deals credited to 'unknown'.",
+    ],
+    strategy: [
+      { title: "ABM List", desc: "Curated 340 target accounts by ICP fit, tech-stack signals and intent data." },
+      { title: "Air Cover", desc: "LinkedIn thought leadership + retargeting sequences per persona." },
+      { title: "Content Assets", desc: "3 gated benchmark reports plus 12 executive briefs." },
+      { title: "SDR Enablement", desc: "Weekly warm-account lists with engagement scores for outbound." },
+    ],
+    execution: [
+      "LinkedIn Matched Audiences and Company Engagement retargeting live in week 1.",
+      "3 gated reports produced in weeks 2-6, driving 1,400 MQLs.",
+      "Sales-and-marketing alignment via shared HubSpot dashboards.",
+      "Attribution rebuilt in HubSpot with self-reported source + touchpoint model.",
+    ],
+    results: [
+      "$1.9M pipeline generated in 4 months.",
+      "SQLs up 286% vs prior quarter baseline.",
+      "CPL reduced 41% on LinkedIn.",
+      "3 enterprise deals closed at $180k+ ACV.",
+      "Sales cycle shortened by 22 days.",
+    ],
+    timeline: [
+      { month: "M1", traffic: 8, conversions: 12 },
+      { month: "M2", traffic: 22, conversions: 34 },
+      { month: "M3", traffic: 41, conversions: 58 },
+      { month: "M4", traffic: 63, conversions: 82 },
+    ],
+    channelSplit: [
+      { label: "LinkedIn Ads", value: 48 },
+      { label: "Outbound", value: 28 },
+      { label: "Organic", value: 15 },
+      { label: "Events", value: 9 },
+    ],
+    screenshots: [
+      { title: "LinkedIn Campaign Manager", caption: "CPL trajectory and audience engagement lift." },
+      { title: "HubSpot Pipeline", caption: "$1.9M pipeline by attributed source." },
+      { title: "ABM Dashboard", caption: "Account engagement heatmap across 340 targets." },
+    ],
+    testimonial: {
+      quote: "They generated real enterprise pipeline in under 90 days. Their attribution and reporting is best-in-class.",
+      name: "Sarah Klein", role: "CMO, Axon Analytics",
+    },
+  },
+  "shopify-cro-uplift": {
+    tagline: "Doubled Shopify conversion rate in 12 weeks.",
+    duration: "12 weeks",
+    services: ["CRO", "UX", "Analytics"],
+    region: "US + AU",
+    overview: "Vermeil Skin had healthy traffic but a stubborn 1.4% CVR. We ran a rigorous test roadmap grounded in heatmaps, session replay and user surveys — landing on a mobile-first PDP redesign that lifted CVR to 2.9%.",
+    challenge: [
+      "CVR flat at 1.4% for 6 months despite creative refreshes.",
+      "Cart abandonment at 78%.",
+      "Slow LCP on PDP (4.6s on mobile).",
+      "No structured experimentation program.",
+    ],
+    strategy: [
+      { title: "Diagnostic", desc: "Hotjar heatmaps + 40 user session interviews to identify friction." },
+      { title: "PDP Redesign", desc: "New above-the-fold: sticky ATC, trust badges, review snippet, bundle offer." },
+      { title: "Checkout Optimization", desc: "One-page checkout, express pay, address auto-complete." },
+      { title: "Experimentation Program", desc: "Weekly hypothesis backlog + 2 concurrent tests." },
+    ],
+    execution: [
+      "Baseline analytics rebuilt in GA4 with funnel events.",
+      "Mobile LCP dropped from 4.6s → 1.9s.",
+      "9 A/B tests run, 6 winners shipped.",
+      "Bundle offer added to PDP lifted AOV materially.",
+    ],
+    results: [
+      "CVR +107% (1.4% → 2.9%) in 12 weeks.",
+      "Revenue up 156% at flat traffic.",
+      "AOV up 22% via bundle offer.",
+      "Cart abandonment reduced from 78% → 61%.",
+      "6 winning tests documented and shipped site-wide.",
+    ],
+    timeline: [
+      { month: "W2", traffic: 100, conversions: 14 },
+      { month: "W4", traffic: 100, conversions: 18 },
+      { month: "W6", traffic: 100, conversions: 22 },
+      { month: "W8", traffic: 100, conversions: 25 },
+      { month: "W10", traffic: 100, conversions: 27 },
+      { month: "W12", traffic: 100, conversions: 29 },
+    ],
+    channelSplit: [
+      { label: "PDP Test Wins", value: 45 },
+      { label: "Checkout", value: 25 },
+      { label: "Speed", value: 18 },
+      { label: "Offer/Bundle", value: 12 },
+    ],
+    screenshots: [
+      { title: "Hotjar Heatmaps", caption: "Attention shift after PDP redesign." },
+      { title: "GA4 CVR Trend", caption: "Weekly CVR uplift over 12 weeks." },
+      { title: "Shopify Revenue", caption: "Revenue growth at flat traffic." },
+    ],
+    testimonial: {
+      quote: "The CRO work paid for a year of retainer in the first month. Precise, hypothesis-driven, and honest about what didn't work.",
+      name: "Meera Iyer", role: "Founder, Vermeil Skin",
+    },
+  },
+  "law-firm-local-authority": {
+    tagline: "Beat national firms on local intent in 6 months.",
+    duration: "6 months",
+    services: ["Local SEO", "Content", "Digital PR"],
+    region: "UK",
+    overview: "Halden & Ross Legal, a boutique UK firm, was buried behind national ad-heavy competitors. We built topical authority through legal guides, secured high-authority press coverage, and dominated 34 high-intent local terms.",
+    challenge: [
+      "Outspent by national firms on Google Ads.",
+      "Weak topical authority for practice-area terms.",
+      "Only 2 backlinks from law-relevant domains.",
+      "No content strategy for local intent.",
+    ],
+    strategy: [
+      { title: "Practice Area Hubs", desc: "8 pillar pages covering every practice area with cluster guides." },
+      { title: "Local Content", desc: "40 city-specific legal guides answering high-intent queries." },
+      { title: "Digital PR", desc: "Legal commentary secured in Guardian, Telegraph, LawGazette." },
+      { title: "GBP + Reviews", desc: "Optimized profile + review generation for client-facing partners." },
+    ],
+    execution: [
+      "Legal compliance review on every piece of content before publish.",
+      "Schema markup for Attorney and LegalService types deployed.",
+      "3 press-worthy commentary pieces published monthly.",
+      "Internal linking overhaul across 220 URLs.",
+    ],
+    results: [
+      "#1 rankings for 34 high-intent legal keywords.",
+      "Leads up 540% vs baseline.",
+      "Cases signed up 220%.",
+      "Cost per lead down 63% (vs paid channel).",
+      "18 authoritative backlinks from top-tier UK press.",
+    ],
+    timeline: [
+      { month: "M1", traffic: 4, conversions: 6 },
+      { month: "M2", traffic: 8, conversions: 12 },
+      { month: "M3", traffic: 14, conversions: 22 },
+      { month: "M4", traffic: 22, conversions: 34 },
+      { month: "M5", traffic: 30, conversions: 44 },
+      { month: "M6", traffic: 38, conversions: 55 },
+    ],
+    channelSplit: [
+      { label: "Organic Search", value: 66 },
+      { label: "Google Maps", value: 18 },
+      { label: "Referral", value: 10 },
+      { label: "Direct", value: 6 },
+    ],
+    screenshots: [
+      { title: "Ahrefs Rankings", caption: "34 keywords ranking #1 by month 6." },
+      { title: "Press Coverage", caption: "Digital PR placements in top-tier UK outlets." },
+      { title: "CRM Leads", caption: "Lead volume and cost per lead trajectory." },
+    ],
+    testimonial: {
+      quote: "GetOurSEO turned our small firm into the most visible boutique practice in our region. Every partner has a full calendar.",
+      name: "James Halden", role: "Partner, Halden & Ross Legal",
+    },
+  },
+};
+
 export const testimonials = [
   { name: "Priya Nair", role: "Head of Growth, NimbusOps", quote: "GetOurSEO transformed our organic channel from an afterthought into our #1 pipeline source. Genuinely strategic, not just executional." },
   { name: "Daniel Whitfield", role: "Founder, Sable & Co.", quote: "The team scaled our paid accounts from $50k to $310k/mo without breaking ROAS. Rare combination of creative and analytical." },

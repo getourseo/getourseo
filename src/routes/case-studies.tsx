@@ -31,7 +31,12 @@ function CaseStudies() {
       <Section>
         <div className="grid md:grid-cols-2 gap-6">
           {caseStudies.map((c) => (
-            <article key={c.slug} className="group rounded-3xl border bg-card overflow-hidden hover:shadow-xl transition">
+            <Link
+              key={c.slug}
+              to="/case-studies/$slug"
+              params={{ slug: c.slug }}
+              className="group rounded-3xl border bg-card overflow-hidden hover:shadow-xl transition"
+            >
               <div className="h-48 gradient-brand relative flex items-end p-6">
                 <div>
                   <div className="text-white/70 text-xs uppercase tracking-widest">{c.industry}</div>
@@ -51,8 +56,11 @@ function CaseStudies() {
                     </div>
                   ))}
                 </div>
+                <span className="mt-5 inline-flex items-center text-sm font-semibold text-brand group-hover:underline">
+                  Read the full story <ArrowRight className="ml-1 h-4 w-4" />
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </Section>

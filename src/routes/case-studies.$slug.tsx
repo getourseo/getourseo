@@ -135,7 +135,7 @@ function CaseStudyPage() {
       <section className="py-14">
         <div className="container-x max-w-5xl">
           <div className="grid sm:grid-cols-3 gap-5">
-            {study.metrics.map((m) => (
+            {study.metrics.map((m: { k: string; v: string }) => (
               <div key={m.k} className="rounded-3xl gradient-brand text-white p-8 text-center shadow-xl">
                 <div className="text-5xl md:text-6xl font-black font-display">{m.v}</div>
                 <div className="mt-2 text-xs uppercase tracking-widest text-white/80">{m.k}</div>
@@ -155,7 +155,7 @@ function CaseStudyPage() {
             <span className="text-xs font-semibold tracking-widest uppercase text-destructive">The challenge</span>
             <h2 className="mt-2 text-3xl md:text-4xl font-bold font-display">Where they were stuck</h2>
             <ul className="mt-6 space-y-3">
-              {detail.challenge.map((c) => (
+              {detail.challenge.map((c: string) => (
                 <li key={c} className="flex gap-3 items-start rounded-xl border bg-card p-4">
                   <span className="mt-1 h-2 w-2 rounded-full bg-destructive shrink-0" />
                   <p className="text-sm">{c}</p>
@@ -179,7 +179,7 @@ function CaseStudyPage() {
             </div>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
-            {detail.strategy.map((s, i) => (
+            {detail.strategy.map((s: { title: string; desc: string }, i: number) => (
               <div key={s.title} className="rounded-2xl border bg-card p-6 relative overflow-hidden hover:shadow-lg transition">
                 <span className="absolute -top-4 -right-2 text-7xl font-black font-display text-brand/5">0{i + 1}</span>
                 <div className="text-sm font-semibold text-accent">Pillar 0{i + 1}</div>
@@ -201,7 +201,7 @@ function CaseStudyPage() {
             <span className="text-xs font-semibold tracking-widest uppercase text-accent">Execution</span>
             <h2 className="mt-2 text-3xl md:text-4xl font-bold font-display">What we shipped</h2>
             <div className="mt-6 grid md:grid-cols-2 gap-3">
-              {detail.execution.map((e) => (
+              {detail.execution.map((e: string) => (
                 <div key={e} className="flex gap-3 items-start rounded-xl bg-card border p-4">
                   <CheckCircle2 className="h-5 w-5 text-cta shrink-0 mt-0.5" />
                   <p className="text-sm">{e}</p>
@@ -249,7 +249,7 @@ function CaseStudyPage() {
           <span className="text-xs font-semibold tracking-widest uppercase text-brand">Proof</span>
           <h2 className="mt-2 text-3xl md:text-4xl font-bold font-display">Dashboards & screenshots</h2>
           <div className="mt-8 grid md:grid-cols-3 gap-5">
-            {detail.screenshots.map((s, i) => (
+            {detail.screenshots.map((s: { title: string; caption: string }, i: number) => (
               <figure key={s.title} className="rounded-2xl border bg-card overflow-hidden group">
                 <div className="aspect-[4/3] gradient-brand relative overflow-hidden">
                   <div className="absolute inset-0 opacity-20 bg-[linear-gradient(90deg,rgba(255,255,255,.3)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,.3)_1px,transparent_1px)] bg-[length:24px_24px]" />
@@ -286,7 +286,7 @@ function CaseStudyPage() {
             <span className="text-xs font-semibold tracking-widest uppercase text-cta">The results</span>
             <h2 className="mt-2 text-3xl md:text-4xl font-bold font-display">What changed</h2>
             <ul className="mt-6 grid md:grid-cols-2 gap-3">
-              {detail.results.map((r) => (
+              {detail.results.map((r: string) => (
                 <li key={r} className="flex gap-3 items-start">
                   <CheckCircle2 className="h-5 w-5 text-cta shrink-0 mt-0.5" />
                   <p className="text-sm md:text-base font-medium">{r}</p>
@@ -307,7 +307,7 @@ function CaseStudyPage() {
             </p>
             <div className="pl-14 mt-6 flex items-center gap-4">
               <div className="h-12 w-12 rounded-full gradient-brand grid place-items-center text-white font-bold">
-                {detail.testimonial.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
+                {detail.testimonial.name.split(" ").map((n: string) => n[0]).slice(0, 2).join("")}
               </div>
               <div>
                 <div className="font-semibold">{detail.testimonial.name}</div>
@@ -328,7 +328,7 @@ function CaseStudyPage() {
             </Link>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
-            {others.map((c) => (
+            {others.map((c: typeof caseStudies[number]) => (
               <Link
                 key={c.slug}
                 to="/case-studies/$slug"

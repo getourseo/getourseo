@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, ArrowUp } from "lucide-react";
+import { company } from "@/lib/site-data";
 
 export function FloatingActions() {
   const [show, setShow] = useState(false);
@@ -22,7 +23,7 @@ export function FloatingActions() {
         </button>
       )}
       <a
-        href="https://wa.me/15550102040"
+        href={company.whatsapp}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"

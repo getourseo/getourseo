@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoAsset from "@/assets/getourseo-logo.png.asset.json";
 
 const services = [
   { name: "Search Engine Optimization", slug: "seo" },
@@ -35,9 +36,8 @@ export function SiteNav() {
       }`}
     >
       <div className="container-x flex h-16 items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="grid h-9 w-9 place-items-center rounded-lg gradient-brand text-white font-bold">G</div>
-          <span className="font-display font-bold text-lg tracking-tight">GetOurSEO</span>
+        <Link to="/" className="flex items-center gap-2 group" aria-label="Get Our SEO home">
+          <img src={logoAsset.url} alt="Get Our SEO logo" width={324} height={86} className="h-9 w-auto" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">

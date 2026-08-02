@@ -114,7 +114,7 @@ function Contact() {
                 <Mail className="h-5 w-5 text-brand" />
                 <div>
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">Email</div>
-                  <a href="mailto:hello@getourseo.com" className="font-semibold">hello@getourseo.com</a>
+                  <a href={`mailto:${company.email}`} className="font-semibold">{company.email}</a>
                 </div>
               </div>
             </div>
@@ -123,11 +123,12 @@ function Contact() {
                 <Phone className="h-5 w-5 text-brand" />
                 <div>
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">Phone</div>
-                  <a href="tel:+15550102040" className="font-semibold">+1 (555) 010-2040</a>
+                  <a href={company.phoneHref} className="font-semibold">{company.phone}</a>
+                  <div className="text-sm"><a href={company.phoneAltHref} className="hover:underline">{company.phoneAlt}</a></div>
                 </div>
               </div>
             </div>
-            <a href="https://wa.me/15550102040" target="_blank" rel="noreferrer" className="block rounded-2xl border bg-card p-6 hover:shadow-lg transition">
+            <a href={company.whatsapp} target="_blank" rel="noreferrer" className="block rounded-2xl border bg-card p-6 hover:shadow-lg transition">
               <div className="flex items-center gap-3">
                 <MessageCircle className="h-5 w-5 text-[#25D366]" />
                 <div>
@@ -140,8 +141,8 @@ function Contact() {
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-brand mt-0.5" />
                 <div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground">Offices</div>
-                  <p className="text-sm">India · UK · US · UAE · Australia · EU</p>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground">Office</div>
+                  <p className="text-sm">{company.address}</p>
                 </div>
               </div>
             </div>
@@ -150,7 +151,7 @@ function Contact() {
                 <Clock className="h-5 w-5 text-brand mt-0.5" />
                 <div>
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">Business hours</div>
-                  <p className="text-sm">Mon–Fri · 24-hour coverage across timezones</p>
+                  <p className="text-sm">{company.hours}</p>
                 </div>
               </div>
             </div>

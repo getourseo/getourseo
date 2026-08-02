@@ -1,22 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import logoAsset from "@/assets/getourseo-logo.png.asset.json";
+import { company } from "@/lib/site-data";
 
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t bg-[color:var(--ink)] text-white/80">
       <div className="container-x py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <div className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-lg gradient-brand text-white font-bold">G</div>
-            <span className="font-display font-bold text-lg text-white">GetOurSEO</span>
-          </div>
+          <img src={logoAsset.url} alt="Get Our SEO logo" width={324} height={86} className="h-10 w-auto bg-white rounded-md px-2 py-1" />
           <p className="mt-4 max-w-sm text-sm">
             A global digital marketing & growth agency helping businesses rank higher,
             generate leads and scale revenue with data-driven strategies.
           </p>
           <div className="mt-6 flex items-center gap-3">
-            {[Facebook, Instagram, Linkedin, Twitter, Youtube].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social" className="h-9 w-9 grid place-items-center rounded-full bg-white/10 hover:bg-accent transition">
+            {[
+              { Icon: Facebook, href: company.social.facebook, label: "Facebook" },
+              { Icon: Instagram, href: company.social.instagram, label: "Instagram" },
+              { Icon: Linkedin, href: company.social.linkedin, label: "LinkedIn" },
+              { Icon: Twitter, href: company.social.twitter, label: "Twitter" },
+              { Icon: Youtube, href: company.social.youtube, label: "YouTube" },
+            ].map(({ Icon, href, label }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="h-9 w-9 grid place-items-center rounded-full bg-white/10 hover:bg-accent transition">
                 <Icon className="h-4 w-4" />
               </a>
             ))}
@@ -50,16 +55,17 @@ export function SiteFooter() {
         <div>
           <h4 className="font-semibold text-white mb-4">Get in touch</h4>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-accent" /> hello@getourseo.com</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent" /> +1 (555) 010-2040</li>
-            <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent" /> India · UK · US · UAE · AU · EU</li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-accent shrink-0" /> <a href={`mailto:${company.email}`} className="hover:text-white">{company.email}</a></li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent shrink-0" /> <a href={company.phoneHref} className="hover:text-white">{company.phone}</a></li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent shrink-0" /> <a href={company.phoneAltHref} className="hover:text-white">{company.phoneAlt}</a></li>
+            <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent shrink-0" /> {company.address}</li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="container-x py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
-          <p>© {new Date().getFullYear()} GetOurSEO. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} GET OUR SEO. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>

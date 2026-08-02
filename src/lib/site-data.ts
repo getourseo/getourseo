@@ -532,3 +532,28 @@ export const process6 = [
   { n: "05", t: "Optimization", d: "Weekly testing, iteration and scaling of what works." },
   { n: "06", t: "Reporting", d: "Transparent monthly reports tied to revenue." },
 ];
+
+// ============= Company / contact details (source: getourseo.com) =============
+export const company = {
+  name: "Get Our SEO",
+  legalName: "Get Our SEO",
+  shortName: "GetOurSEO",
+  tagline: "Get Our SEO Agency",
+  url: "https://getourseo.com",
+  email: "getourseo@gmail.com",
+  phone: "+91 93198 36773",
+  phoneHref: "tel:+919319836773",
+  phoneAlt: "+91 85868 20224",
+  phoneAltHref: "tel:+918586820224",
+  whatsapp: "https://wa.me/919319836773",
+  address: "New Delhi, India - 110043",
+  addressShort: "New Delhi, India",
+  hours: "Mon–Sat · 10:00 AM – 7:00 PM IST",
+  social: {
+    facebook: "https://www.facebook.com/getourseo",
+    instagram: "https://www.instagram.com/getourseo/",
+    linkedin: "https://www.linkedin.com/in/getourseo/",
+    twitter: "https://twitter.com/getourseo",
+    youtube: "https://www.youtube.com/channel/UC1D12Qsl-aBoALl6L6uVkwQ",
+  },
+};

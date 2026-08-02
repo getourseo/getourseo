@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Check } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { services, serviceDetails } from "@/lib/site-data";
+import { services, serviceDetails, pricingPlans, servicePricingKey } from "@/lib/site-data";
+
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {

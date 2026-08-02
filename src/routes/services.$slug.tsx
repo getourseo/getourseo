@@ -98,7 +98,50 @@ function ServicePage() {
         </div>
       </Section>
 
+      {plans && (
+        <Section eyebrow="Pricing" title={plans.title} subtitle="Market-rate monthly retainers. No lock-in, cancel anytime.">
+          <div className="grid md:grid-cols-3 gap-5">
+            {plans.tiers.map((t) => (
+              <div key={t.name} className={`relative rounded-3xl border p-7 bg-card ${"popular" in t && t.popular ? "ring-2 ring-brand shadow-xl md:scale-[1.02]" : ""}`}>
+                {"popular" in t && t.popular && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    Most Popular
+                  </span>
+                )}
+                <div className="text-sm font-semibold text-muted-foreground">{t.name}</div>
+                <div className="mt-2 flex items-baseline gap-1">
+                  <span className="text-4xl font-bold font-display text-brand">{t.price}</span>
+                  <span className="text-sm text-muted-foreground">/month</span>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">{t.tag}</p>
+                <ul className="mt-6 space-y-2.5">
+                  {t.features.map((f) => (
+                    <li key={f} className="flex gap-2 text-sm">
+                      <Check className="h-4 w-4 text-cta shrink-0 mt-0.5" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/contact"
+                  className={`mt-6 block text-center rounded-full py-3 font-semibold transition ${
+                    "popular" in t && t.popular ? "bg-brand text-white hover:bg-brand/90" : "border-2 border-brand text-brand hover:bg-brand hover:text-white"
+                  }`}
+                >
+                  Get Started
+                </Link>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            Prices in USD, billed monthly. Ad spend billed separately at cost.{" "}
+            <Link to="/pricing" className="text-brand font-semibold hover:underline">Compare all plans</Link>
+          </p>
+        </Section>
+      )}
+
       <section className="py-20 bg-[color:var(--surface)]">
+
         <div className="container-x max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-bold font-display">FAQs</h2>
           <Accordion type="single" collapsible className="w-full mt-6">

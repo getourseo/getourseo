@@ -34,6 +34,9 @@ export const Route = createFileRoute("/services/$slug")({
 function ServicePage() {
   const { service, details } = Route.useLoaderData();
   const Icon = service.icon;
+  const planKey = servicePricingKey[service.slug];
+  const plans = planKey ? pricingPlans[planKey] : undefined;
+
   return (
     <>
       <section className="relative overflow-hidden py-20 md:py-28 bg-[color:var(--surface)]">

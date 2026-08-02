@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Toaster } from "@/components/ui/sonner";
+import { company } from "@/lib/site-data";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

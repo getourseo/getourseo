@@ -487,7 +487,37 @@ export const pricingPlans = {
     { name: "Gold", price: "$799", popular: true, tag: "Content engine", features: ["8 SEO articles", "1 case study / month", "Landing page copy", "Editorial calendar"] },
     { name: "Premium", price: "$1,499", tag: "Authority builder", features: ["12+ articles", "Whitepapers & guides", "PR & outreach", "Content distribution"] },
   ] },
+  email: { title: "Email Marketing Plans", tiers: [
+    { name: "Starter", price: "$299", tag: "Up to 10k contacts", features: ["ESP setup & audit", "2 automated flows", "2 campaigns / month", "List hygiene", "Monthly report"] },
+    { name: "Gold", price: "$599", popular: true, tag: "Up to 50k contacts", features: ["Everything in Starter", "6 lifecycle flows", "4 campaigns / month", "Segmentation strategy", "A/B subject & creative testing", "Biweekly reports"] },
+    { name: "Premium", price: "$1,099", tag: "High-volume & DTC", features: ["Everything in Gold", "Unlimited flows", "8+ campaigns / month", "SMS + email orchestration", "Deliverability management", "Revenue attribution dashboard"] },
+  ] },
+  cro: { title: "CRO Plans", tiers: [
+    { name: "Starter", price: "$499", tag: "Diagnose & fix", features: ["Full CRO audit", "Heatmaps & session recordings", "2 A/B tests / month", "Funnel analysis", "Monthly report"] },
+    { name: "Gold", price: "$999", popular: true, tag: "Continuous testing", features: ["Everything in Starter", "4–6 A/B tests / month", "Landing page redesigns", "Checkout / form optimization", "Test roadmap & backlog", "Biweekly reviews"] },
+    { name: "Premium", price: "$1,999+", tag: "Enterprise experimentation", features: ["Everything in Gold", "Unlimited experiments", "Personalization & segmentation", "Server-side testing support", "Dedicated CRO strategist", "Weekly strategy call"] },
+  ] },
+  analytics: { title: "Analytics & Reporting Plans", tiers: [
+    { name: "Starter", price: "$349", tag: "Get tracking right", features: ["GA4 + GTM setup", "Up to 10 conversion events", "Looker Studio dashboard", "Data accuracy audit", "Monthly report"] },
+    { name: "Gold", price: "$699", popular: true, tag: "Full measurement stack", features: ["Everything in Starter", "Server-side GTM", "Ecommerce / SaaS event tracking", "Multi-channel attribution", "Custom KPI dashboards", "Biweekly reviews"] },
+    { name: "Premium", price: "$1,299", tag: "Data warehouse ready", features: ["Everything in Gold", "BigQuery export & modeling", "Cross-platform data blending", "Consent Mode v2 & compliance", "Executive reporting", "Dedicated analyst"] },
+  ] },
 };
+
+/** Which pricing block belongs to each service slug. */
+export const servicePricingKey: Record<string, keyof typeof pricingPlans> = {
+  seo: "seo",
+  "local-seo": "local",
+  ppc: "ppc",
+  "social-media": "social",
+  "website-development": "web",
+  "performance-marketing": "performance",
+  "content-marketing": "content",
+  "email-marketing": "email",
+  cro: "cro",
+  analytics: "analytics",
+};
+
 
 export const clientLogos = [
   "Nimbus", "Sable & Co.", "Axon", "BrightSmile", "Vermeil", "Halden Legal",

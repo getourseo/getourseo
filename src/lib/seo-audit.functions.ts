@@ -225,8 +225,8 @@ export const auditUrl = createServerFn({ method: "POST" })
           const parsed = AuditSchema.safeParse(JSON.parse(match[0]));
           if (parsed.success) return clamp(parsed.data);
         }
-        throw new Error("DIAG noobj: " + raw.slice(0, 300));
+        throw new Error("The audit couldn't be generated. Please try again.");
       }
-      throw new Error("DIAG other: " + String(error).slice(0, 300));
+      throw error;
     }
   });

@@ -138,7 +138,8 @@ function SeoAuditPage() {
         <form
           className="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row"
           onSubmit={(e) => {
-            e preventDefaultPlaceholder
+            e.preventDefault();
+            if (url.trim().length >= 4) mutation.mutate(url.trim());
           }}
         >
           <Input

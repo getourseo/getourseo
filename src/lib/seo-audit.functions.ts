@@ -171,7 +171,9 @@ export const auditUrl = createServerFn({ method: "POST" })
     if (!key) throw new Error("AI is not configured for this project.");
 
     const { createLovableAiGatewayProvider } = await import("./ai-gateway.server");
-    const gateway = createLovableAiGatewayProvider(key);
+    const gateway = createLovableAiGatewayProvider(key, undefined, {
+      structuredOutputs: true,
+    });
 
     const prompt = [
       "You are a senior technical SEO consultant. Audit this page using the crawled on-page signals below.",

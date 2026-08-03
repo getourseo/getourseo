@@ -70,6 +70,7 @@ export function SiteNav() {
           <Link to="/case-studies" className="px-3 py-2 rounded-md hover:bg-secondary" activeProps={{ className: "text-brand" }}>Case Studies</Link>
           <Link to="/industries" className="px-3 py-2 rounded-md hover:bg-secondary" activeProps={{ className: "text-brand" }}>Industries</Link>
           <Link to="/blog" className="px-3 py-2 rounded-md hover:bg-secondary" activeProps={{ className: "text-brand" }}>Blog</Link>
+          <Link to="/seo-audit" className="px-3 py-2 rounded-md hover:bg-secondary" activeProps={{ className: "text-brand" }}>Free Audit</Link>
           <Link to="/about" className="px-3 py-2 rounded-md hover:bg-secondary" activeProps={{ className: "text-brand" }}>About</Link>
         </nav>
 
@@ -100,6 +101,7 @@ export function SiteNav() {
             <Link to="/case-studies" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md hover:bg-secondary">Case Studies</Link>
             <Link to="/industries" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md hover:bg-secondary">Industries</Link>
             <Link to="/blog" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md hover:bg-secondary">Blog</Link>
+            <Link to="/seo-audit" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md hover:bg-secondary">Free SEO Audit</Link>
             <Link to="/about" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md hover:bg-secondary">About</Link>
             <Link to="/contact" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md hover:bg-secondary">Contact</Link>
             <Button asChild size="sm" className="mt-2 bg-cta hover:bg-cta/90 text-cta-foreground">

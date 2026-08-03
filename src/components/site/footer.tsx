@@ -47,6 +47,7 @@ export function SiteFooter() {
             <li><Link to="/case-studies" className="hover:text-white">Case Studies</Link></li>
             <li><Link to="/industries" className="hover:text-white">Industries</Link></li>
             <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
+            <li><Link to="/seo-audit" className="hover:text-white">Free SEO Audit Tool</Link></li>
             <li><Link to="/pricing" className="hover:text-white">Pricing</Link></li>
             <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
           </ul>

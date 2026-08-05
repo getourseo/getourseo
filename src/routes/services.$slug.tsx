@@ -158,7 +158,37 @@ function ServicePage() {
         </div>
       </section>
 
+      <section className="py-16 border-t">
+        <div className="container-x">
+          <h2 className="text-2xl md:text-3xl font-bold font-display">Related services & resources</h2>
+          <p className="mt-2 text-muted-foreground max-w-2xl">Most clients combine {service.short} with these channels for compounding growth.</p>
+          <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {services.filter((s) => s.slug !== service.slug).slice(0, 6).map((s) => (
+              <li key={s.slug}>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: s.slug }}
+                  className="group flex h-full flex-col rounded-2xl border bg-card p-5 hover:shadow-lg hover:-translate-y-0.5 transition"
+                >
+                  <span className="font-semibold group-hover:text-brand">{s.name}</span>
+                  <span className="mt-1 text-sm text-muted-foreground">{s.tagline}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-brand">
+            <Link to="/pricing" className="hover:underline">{service.short} pricing plans</Link>
+            <Link to="/case-studies" className="hover:underline">{service.short} case studies</Link>
+            <Link to="/industries" className="hover:underline">Industries we serve</Link>
+            <Link to="/seo-audit" className="hover:underline">Free AI SEO audit</Link>
+            <Link to="/blog" className="hover:underline">Latest {service.short} insights</Link>
+            <Link to="/contact" className="hover:underline">Talk to a {service.short} strategist</Link>
+          </div>
+        </div>
+      </section>
+
       <CtaBanner />
     </>
+
   );
 }

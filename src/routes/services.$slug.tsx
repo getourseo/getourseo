@@ -17,15 +17,48 @@ export const Route = createFileRoute("/services/$slug")({
       return { meta: [{ title: "Service not found" }, { name: "robots", content: "noindex" }] };
     }
     const { service } = loaderData;
+    const url = `https://getourseo.lovable.app/services/${service.slug}`;
+    const title = `${service.name} Services — ${service.short} Agency | GetOurSEO`;
     return {
       meta: [
-        { title: `${service.name} Services | GetOurSEO` },
-        { name: "description", content: service.tagline },
+        { title },
+        { name: "description", content: `${service.tagline} Expert ${service.name} (${service.short}) services from GetOurSEO — transparent pricing, senior specialists and measurable ROI.` },
         { property: "og:title", content: `${service.name} — GetOurSEO` },
         { property: "og:description", content: service.tagline },
-        { property: "og:url", content: `https://getourseo.lovable.app/services/${service.slug}` },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: `${service.name} — GetOurSEO` },
+        { name: "twitter:description", content: service.tagline },
       ],
-      links: [{ rel: "canonical", href: `https://getourseo.lovable.app/services/${service.slug}` }],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://getourseo.lovable.app/" },
+              { "@type": "ListItem", position: 2, name: "Services", item: "https://getourseo.lovable.app/services" },
+              { "@type": "ListItem", position: 3, name: service.name, item: url },
+            ],
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.name,
+            serviceType: service.short,
+            description: service.tagline,
+            url,
+            provider: { "@type": "Organization", name: "GetOurSEO", url: "https://getourseo.lovable.app/" },
+            areaServed: ["IN", "US", "GB", "AE", "AU", "EU"],
+          }),
+        },
+      ],
     };
   },
   component: ServicePage,

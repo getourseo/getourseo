@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { services } from "@/lib/site-data";
@@ -65,6 +66,7 @@ function Services() {
         </div>
       </section>
 
+      <InternalLinks keys={["seo","localSeo","ppc","social","web","performance","content","email","cro","analytics","pricing","caseStudies"]} title="Browse every service" subtitle="Keyword-focused deep dives into each growth channel we run." />
       <CtaBanner />
     </>
   );

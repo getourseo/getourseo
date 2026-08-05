@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { caseStudies } from "@/lib/site-data";
@@ -65,6 +66,7 @@ function CaseStudies() {
         </div>
       </Section>
 
+      <InternalLinks keys={["seo","ppc","performance","industries","services","contact"]} title="Services behind these results" subtitle="The channels and playbooks that produced these outcomes." />
       <CtaBanner />
     </>
   );

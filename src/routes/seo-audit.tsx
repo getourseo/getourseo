@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -245,6 +246,7 @@ function SeoAuditPage() {
         </Section>
       )}
 
+      <InternalLinks keys={["seo","localSeo","content","cro","analytics","pricing"]} title="Fix what the audit found" subtitle="Hand the heavy lifting to our specialists." />
       <CtaBanner />
     </>
   );

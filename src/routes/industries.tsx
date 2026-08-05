@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { Section, CtaBanner } from "@/components/site/section";
 import { industries } from "@/lib/site-data";
 
@@ -41,6 +42,7 @@ function Industries() {
         </div>
       </Section>
 
+      <InternalLinks keys={["seo","localSeo","ppc","web","caseStudies","pricing"]} title="Services for your industry" subtitle="Pair your sector playbook with the right growth channels." />
       <CtaBanner />
     </>
   );

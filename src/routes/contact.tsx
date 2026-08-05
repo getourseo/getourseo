@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { useState } from "react";
 import { z } from "zod";
 import { Mail, Phone, MessageCircle, MapPin, Clock, Send } from "lucide-react";
@@ -167,6 +168,7 @@ function Contact() {
           </div>
         </div>
       </section>
-    </>
+          <InternalLinks keys={["services","pricing","caseStudies","industries","audit","about"]} title="Before you reach out" subtitle="Useful pages to review ahead of your consultation." />
+</>
   );
 }

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 
@@ -80,6 +81,7 @@ function Blog() {
           </form>
         </div>
       </section>
-    </>
+          <InternalLinks keys={["seo","content","ppc","analytics","audit","services"]} title="Put these insights to work" subtitle="Related services and tools to action what you just read." />
+</>
   );
 }

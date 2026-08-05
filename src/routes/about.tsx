@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { CheckCircle2, Target, Users, Globe2, Heart, Zap } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { stats } from "@/lib/site-data";
@@ -131,6 +132,7 @@ function About() {
         </div>
       </section>
 
+      <InternalLinks keys={["services","caseStudies","industries","pricing","blog","contact"]} title="Get to know GetOurSEO" subtitle="More about how we work and the results we deliver." />
       <CtaBanner />
     </>
   );

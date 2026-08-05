@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight, CheckCircle2, Star, Sparkles, ShieldCheck, Users, Award, Globe2, TrendingUp } from "lucide-react";
 import heroImage from "@/assets/hero.jpg";
 import { Section, CtaBanner } from "@/components/site/section";
@@ -279,6 +280,7 @@ function Home() {
         </div>
       </Section>
 
+      <InternalLinks keys={["seo","ppc","localSeo","caseStudies","pricing","audit"]} title="Popular services & resources" subtitle="Start with the pages our clients visit most before booking a call." />
       <CtaBanner />
     </>
   );

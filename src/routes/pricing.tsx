@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { CheckCircle2, Check } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { pricingPlans } from "@/lib/site-data";
@@ -101,6 +102,7 @@ function Pricing() {
         </div>
       </Section>
 
+      <InternalLinks keys={["seo","ppc","localSeo","web","caseStudies","audit"]} title="See what each plan covers" subtitle="Compare services and proof before choosing a plan." />
       <CtaBanner />
     </>
   );

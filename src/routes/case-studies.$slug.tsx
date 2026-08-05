@@ -21,12 +21,26 @@ export const Route = createFileRoute("/case-studies/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: detail.overview },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `/case-studies/${study.slug}` },
+        { property: "og:url", content: `https://getourseo.lovable.app/case-studies/${study.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: detail.overview },
       ],
-      links: [{ rel: "canonical", href: `/case-studies/${study.slug}` }],
+      links: [{ rel: "canonical", href: `https://getourseo.lovable.app/case-studies/${study.slug}` }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://getourseo.lovable.app/" },
+              { "@type": "ListItem", position: 2, name: "Case Studies", item: "https://getourseo.lovable.app/case-studies" },
+              { "@type": "ListItem", position: 3, name: study.client, item: `https://getourseo.lovable.app/case-studies/${study.slug}` },
+            ],
+          }),
+        },
+      ],
     };
   },
   component: CaseStudyPage,
@@ -347,6 +361,24 @@ function CaseStudyPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+
+      <section className="py-16 border-t">
+        <div className="container-x max-w-5xl">
+          <h2 className="text-2xl md:text-3xl font-bold font-display">Services used in this project</h2>
+          <p className="mt-2 text-muted-foreground">Explore the growth channels behind these results.</p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-brand">
+            <Link to="/services/$slug" params={{ slug: "seo" }} className="hover:underline">SEO services</Link>
+            <Link to="/services/$slug" params={{ slug: "ppc" }} className="hover:underline">PPC advertising</Link>
+            <Link to="/services/$slug" params={{ slug: "cro" }} className="hover:underline">Conversion rate optimization</Link>
+            <Link to="/services/$slug" params={{ slug: "content-marketing" }} className="hover:underline">Content marketing</Link>
+            <Link to="/case-studies" className="hover:underline">All case studies</Link>
+            <Link to="/industries" className="hover:underline">Industries we serve</Link>
+            <Link to="/pricing" className="hover:underline">Pricing plans</Link>
+            <Link to="/contact" className="hover:underline">Book a free consultation</Link>
           </div>
         </div>
       </section>

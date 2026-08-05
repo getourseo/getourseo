@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -24,8 +25,12 @@ export const Route = createFileRoute("/seo-audit")({
           "Analyze any page with AI: health score, prioritized fixes, estimated impact, and a downloadable SEO report.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://getourseo.lovable.app/seo-audit" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Free AI SEO Audit Tool | GetOurSEO" },
+      { name: "twitter:description", content: "Get an instant SEO health score and prioritized fixes for any URL." },
     ],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/seo-audit" }],
   }),
   component: SeoAuditPage,
 });
@@ -241,6 +246,7 @@ function SeoAuditPage() {
         </Section>
       )}
 
+      <InternalLinks keys={["seo","localSeo","content","cro","analytics","pricing"]} title="Fix what the audit found" subtitle="Hand the heavy lifting to our specialists." />
       <CtaBanner />
     </>
   );

@@ -17,15 +17,48 @@ export const Route = createFileRoute("/services/$slug")({
       return { meta: [{ title: "Service not found" }, { name: "robots", content: "noindex" }] };
     }
     const { service } = loaderData;
+    const url = `https://getourseo.lovable.app/services/${service.slug}`;
+    const title = `${service.name} Services — ${service.short} Agency | GetOurSEO`;
     return {
       meta: [
-        { title: `${service.name} Services | GetOurSEO` },
-        { name: "description", content: service.tagline },
+        { title },
+        { name: "description", content: `${service.tagline} Expert ${service.name} (${service.short}) services from GetOurSEO — transparent pricing, senior specialists and measurable ROI.` },
         { property: "og:title", content: `${service.name} — GetOurSEO` },
         { property: "og:description", content: service.tagline },
-        { property: "og:url", content: `/services/${service.slug}` },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: `${service.name} — GetOurSEO` },
+        { name: "twitter:description", content: service.tagline },
       ],
-      links: [{ rel: "canonical", href: `/services/${service.slug}` }],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://getourseo.lovable.app/" },
+              { "@type": "ListItem", position: 2, name: "Services", item: "https://getourseo.lovable.app/services" },
+              { "@type": "ListItem", position: 3, name: service.name, item: url },
+            ],
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.name,
+            serviceType: service.short,
+            description: service.tagline,
+            url,
+            provider: { "@type": "Organization", name: "GetOurSEO", url: "https://getourseo.lovable.app/" },
+            areaServed: ["IN", "US", "GB", "AE", "AU", "EU"],
+          }),
+        },
+      ],
     };
   },
   component: ServicePage,
@@ -158,7 +191,37 @@ function ServicePage() {
         </div>
       </section>
 
+      <section className="py-16 border-t">
+        <div className="container-x">
+          <h2 className="text-2xl md:text-3xl font-bold font-display">Related services & resources</h2>
+          <p className="mt-2 text-muted-foreground max-w-2xl">Most clients combine {service.short} with these channels for compounding growth.</p>
+          <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {services.filter((s) => s.slug !== service.slug).slice(0, 6).map((s) => (
+              <li key={s.slug}>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: s.slug }}
+                  className="group flex h-full flex-col rounded-2xl border bg-card p-5 hover:shadow-lg hover:-translate-y-0.5 transition"
+                >
+                  <span className="font-semibold group-hover:text-brand">{s.name}</span>
+                  <span className="mt-1 text-sm text-muted-foreground">{s.tagline}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-brand">
+            <Link to="/pricing" className="hover:underline">{service.short} pricing plans</Link>
+            <Link to="/case-studies" className="hover:underline">{service.short} case studies</Link>
+            <Link to="/industries" className="hover:underline">Industries we serve</Link>
+            <Link to="/seo-audit" className="hover:underline">Free AI SEO audit</Link>
+            <Link to="/blog" className="hover:underline">Latest {service.short} insights</Link>
+            <Link to="/contact" className="hover:underline">Talk to a {service.short} strategist</Link>
+          </div>
+        </div>
+      </section>
+
       <CtaBanner />
     </>
+
   );
 }

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/blog")({
       { name: "description", content: "Actionable SEO, PPC, AI, content and growth marketing insights from GetOurSEO's senior team." },
       { property: "og:title", content: "Blog — GetOurSEO" },
       { property: "og:description", content: "Growth insights from the GetOurSEO team." },
-      { property: "og:url", content: "/blog" },
+      { property: "og:url", content: "https://getourseo.lovable.app/blog" },
     ],
-    links: [{ rel: "canonical", href: "/blog" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/blog" }],
   }),
   component: Blog,
 });
@@ -80,6 +81,7 @@ function Blog() {
           </form>
         </div>
       </section>
-    </>
+          <InternalLinks keys={["seo","content","ppc","analytics","audit","services"]} title="Put these insights to work" subtitle="Related services and tools to action what you just read." />
+</>
   );
 }

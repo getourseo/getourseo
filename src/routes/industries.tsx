@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { Section, CtaBanner } from "@/components/site/section";
 import { industries } from "@/lib/site-data";
 
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/industries")({
       { name: "description", content: "Digital marketing expertise across healthcare, real estate, e-commerce, SaaS, finance, education, travel, restaurants, law, manufacturing and more." },
       { property: "og:title", content: "Industries — GetOurSEO" },
       { property: "og:description", content: "40+ industries served across 6 continents." },
-      { property: "og:url", content: "/industries" },
+      { property: "og:url", content: "https://getourseo.lovable.app/industries" },
     ],
-    links: [{ rel: "canonical", href: "/industries" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/industries" }],
   }),
   component: Industries,
 });
@@ -41,6 +42,7 @@ function Industries() {
         </div>
       </Section>
 
+      <InternalLinks keys={["seo","localSeo","ppc","web","caseStudies","pricing"]} title="Services for your industry" subtitle="Pair your sector playbook with the right growth channels." />
       <CtaBanner />
     </>
   );

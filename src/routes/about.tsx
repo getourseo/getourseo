@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { CheckCircle2, Target, Users, Globe2, Heart, Zap } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { stats } from "@/lib/site-data";
@@ -10,9 +11,9 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Meet the team behind GetOurSEO. Our mission, values and 7+ years of driving measurable growth for brands across India, UK, US, UAE, Australia and Europe." },
       { property: "og:title", content: "About GetOurSEO" },
       { property: "og:description", content: "A global growth agency built by senior marketers, engineers and creators." },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: "https://getourseo.lovable.app/about" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/about" }],
   }),
   component: About,
 });
@@ -131,6 +132,7 @@ function About() {
         </div>
       </section>
 
+      <InternalLinks keys={["services","caseStudies","industries","pricing","blog","contact"]} title="Get to know GetOurSEO" subtitle="More about how we work and the results we deliver." />
       <CtaBanner />
     </>
   );

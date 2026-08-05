@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { useState } from "react";
 import { z } from "zod";
 import { Mail, Phone, MessageCircle, MapPin, Clock, Send } from "lucide-react";
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Get in touch for a free SEO audit, consultation or proposal. Reach us by phone, email, WhatsApp or web form. Global response within 4 business hours." },
       { property: "og:title", content: "Contact GetOurSEO" },
       { property: "og:description", content: "Free audit, free consultation, free proposal." },
-      { property: "og:url", content: "/contact" },
+      { property: "og:url", content: "https://getourseo.lovable.app/contact" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/contact" }],
   }),
   component: Contact,
 });
@@ -167,6 +168,7 @@ function Contact() {
           </div>
         </div>
       </section>
-    </>
+          <InternalLinks keys={["services","pricing","caseStudies","industries","audit","about"]} title="Before you reach out" subtitle="Useful pages to review ahead of your consultation." />
+</>
   );
 }

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { InternalLinks } from "@/components/site/internal-links";
 import { CheckCircle2, Check } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { pricingPlans } from "@/lib/site-data";
@@ -11,9 +12,9 @@ export const Route = createFileRoute("/pricing")({
       { name: "description", content: "Transparent pricing for SEO, PPC, Local SEO, social media, website development, performance marketing and content. Plans from $249/month." },
       { property: "og:title", content: "Pricing — GetOurSEO" },
       { property: "og:description", content: "Simple, transparent plans built for every stage of growth." },
-      { property: "og:url", content: "/pricing" },
+      { property: "og:url", content: "https://getourseo.lovable.app/pricing" },
     ],
-    links: [{ rel: "canonical", href: "/pricing" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/pricing" }],
   }),
   component: Pricing,
 });
@@ -101,6 +102,7 @@ function Pricing() {
         </div>
       </Section>
 
+      <InternalLinks keys={["seo","ppc","localSeo","web","caseStudies","audit"]} title="See what each plan covers" subtitle="Compare services and proof before choosing a plan." />
       <CtaBanner />
     </>
   );

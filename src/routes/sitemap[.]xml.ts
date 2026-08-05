@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { services } from "@/lib/site-data";
+import { services, caseStudies } from "@/lib/site-data";
 
 const BASE_URL = "https://getourseo.lovable.app";
 
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...services.map((s) => ({ path: `/services/${s.slug}`, changefreq: "monthly", priority: "0.8" })),
           { path: "/pricing", changefreq: "monthly", priority: "0.9" },
           { path: "/case-studies", changefreq: "weekly", priority: "0.8" },
+          ...caseStudies.map((c) => ({ path: `/case-studies/${c.slug}`, changefreq: "monthly", priority: "0.7" })),
           { path: "/industries", changefreq: "monthly", priority: "0.7" },
           { path: "/blog", changefreq: "weekly", priority: "0.8" },
           { path: "/seo-audit", changefreq: "monthly", priority: "0.9" },

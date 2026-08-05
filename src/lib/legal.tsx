@@ -10,7 +10,7 @@ function makeLegal(title: string, desc: string, path: string, content: { h: stri
         { property: "og:description", content: desc },
         { property: "og:url", content: path },
       ],
-      links: [{ rel: "canonical", href: path }],
+      links: [{ rel: "canonical", href: `https://getourseo.lovable.app${path}` }],
     }),
     content,
     title,

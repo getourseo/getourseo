@@ -19,9 +19,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Get in touch for a free SEO audit, consultation or proposal. Reach us by phone, email, WhatsApp or web form. Global response within 4 business hours." },
       { property: "og:title", content: "Contact GetOurSEO" },
       { property: "og:description", content: "Free audit, free consultation, free proposal." },
-      { property: "og:url", content: "/contact" },
+      { property: "og:url", content: "https://getourseo.lovable.app/contact" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/contact" }],
   }),
   component: Contact,
 });

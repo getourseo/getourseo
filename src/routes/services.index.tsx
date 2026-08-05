@@ -10,9 +10,9 @@ export const Route = createFileRoute("/services/")({
       { name: "description", content: "Full-service digital marketing: SEO, Local SEO, PPC, social media, websites, performance marketing, content, email, CRO and analytics — all under one roof." },
       { property: "og:title", content: "Services — GetOurSEO" },
       { property: "og:description", content: "Every lever of digital growth, delivered by a senior team." },
-      { property: "og:url", content: "/services" },
+      { property: "og:url", content: "https://getourseo.lovable.app/services" },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/services" }],
   }),
   component: Services,
 });

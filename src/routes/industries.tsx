@@ -9,9 +9,9 @@ export const Route = createFileRoute("/industries")({
       { name: "description", content: "Digital marketing expertise across healthcare, real estate, e-commerce, SaaS, finance, education, travel, restaurants, law, manufacturing and more." },
       { property: "og:title", content: "Industries — GetOurSEO" },
       { property: "og:description", content: "40+ industries served across 6 continents." },
-      { property: "og:url", content: "/industries" },
+      { property: "og:url", content: "https://getourseo.lovable.app/industries" },
     ],
-    links: [{ rel: "canonical", href: "/industries" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/industries" }],
   }),
   component: Industries,
 });

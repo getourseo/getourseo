@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
       { property: "og:title", content: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { property: "og:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://getourseo.lovable.app/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/" }],
   }),
   component: Home,
 });

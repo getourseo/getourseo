@@ -11,9 +11,9 @@ export const Route = createFileRoute("/pricing")({
       { name: "description", content: "Transparent pricing for SEO, PPC, Local SEO, social media, website development, performance marketing and content. Plans from $249/month." },
       { property: "og:title", content: "Pricing — GetOurSEO" },
       { property: "og:description", content: "Simple, transparent plans built for every stage of growth." },
-      { property: "og:url", content: "/pricing" },
+      { property: "og:url", content: "https://getourseo.lovable.app/pricing" },
     ],
-    links: [{ rel: "canonical", href: "/pricing" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/pricing" }],
   }),
   component: Pricing,
 });

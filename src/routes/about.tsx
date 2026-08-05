@@ -10,9 +10,9 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Meet the team behind GetOurSEO. Our mission, values and 7+ years of driving measurable growth for brands across India, UK, US, UAE, Australia and Europe." },
       { property: "og:title", content: "About GetOurSEO" },
       { property: "og:description", content: "A global growth agency built by senior marketers, engineers and creators." },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: "https://getourseo.lovable.app/about" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/about" }],
   }),
   component: About,
 });

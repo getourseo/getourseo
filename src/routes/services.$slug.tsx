@@ -23,9 +23,9 @@ export const Route = createFileRoute("/services/$slug")({
         { name: "description", content: service.tagline },
         { property: "og:title", content: `${service.name} — GetOurSEO` },
         { property: "og:description", content: service.tagline },
-        { property: "og:url", content: `/services/${service.slug}` },
+        { property: "og:url", content: `https://getourseo.lovable.app/services/${service.slug}` },
       ],
-      links: [{ rel: "canonical", href: `/services/${service.slug}` }],
+      links: [{ rel: "canonical", href: `https://getourseo.lovable.app/services/${service.slug}` }],
     };
   },
   component: ServicePage,

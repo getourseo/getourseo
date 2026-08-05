@@ -10,9 +10,9 @@ export const Route = createFileRoute("/case-studies")({
       { name: "description", content: "See how GetOurSEO helped SaaS, DTC, healthcare, legal and enterprise brands drive traffic, pipeline and revenue with data-driven marketing." },
       { property: "og:title", content: "Case Studies — GetOurSEO" },
       { property: "og:description", content: "Real clients, real revenue, real results." },
-      { property: "og:url", content: "/case-studies" },
+      { property: "og:url", content: "https://getourseo.lovable.app/case-studies" },
     ],
-    links: [{ rel: "canonical", href: "/case-studies" }],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/case-studies" }],
   }),
   component: CaseStudies,
 });

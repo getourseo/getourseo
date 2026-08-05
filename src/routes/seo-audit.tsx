@@ -24,8 +24,12 @@ export const Route = createFileRoute("/seo-audit")({
           "Analyze any page with AI: health score, prioritized fixes, estimated impact, and a downloadable SEO report.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://getourseo.lovable.app/seo-audit" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Free AI SEO Audit Tool | GetOurSEO" },
+      { name: "twitter:description", content: "Get an instant SEO health score and prioritized fixes for any URL." },
     ],
+    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/seo-audit" }],
   }),
   component: SeoAuditPage,
 });

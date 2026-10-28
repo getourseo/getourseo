@@ -14,5 +14,5 @@
 
 - [x] Check the linked Google account and existing property access.
 - [x] Add the primary domain's verification tag and correct sitemap discovery and entries for conceptcrewagency.com.
-- [ ] Publish required changes with approval, verify ownership, and add the published property.
-- [ ] Submit the live sitemap to the verified property.
+- [x] Publish required changes with approval, verify ownership, and add the published property.
+- [x] Submit the live sitemap to the verified property.

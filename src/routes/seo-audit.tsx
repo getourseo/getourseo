@@ -102,7 +102,7 @@ function buildReport(result: AuditResult) {
     `HTML size:          ${(s.htmlBytes / 1024).toFixed(1)} KB`,
     `HTML lang:          ${s.lang || "(not set)"}`,
     "",
-    "Want these fixes implemented for you? getourseo@gmail.com | +91 93198 36773",
+    "Want these fixes implemented for you? info@conceptcrewagency.com | +91 93198 36773",
   );
 
   return lines.join("\n");

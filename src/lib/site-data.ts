@@ -540,7 +540,7 @@ export const company = {
   shortName: "Concept Crew Agency",
   tagline: "Concept Crew Agency",
   url: "https://getourseo.com",
-  email: "getourseo@gmail.com",
+  email: "info@conceptcrewagency.com",
   phone: "+91 93198 36773",
   phoneHref: "tel:+919319836773",
   phoneAlt: "+91 85868 20224",

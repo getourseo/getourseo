@@ -40,7 +40,7 @@ export function LegalLayout({ title, content }: { title: string; content: { h: s
           </section>
         ))}
         <p className="text-sm text-muted-foreground pt-6 border-t">
-          This page is maintained by Concept Crew Agency. For questions, contact getourseo@gmail.com.
+          This page is maintained by Concept Crew Agency. For questions, contact info@conceptcrewagency.com.
         </p>
       </div>
     </>
@@ -57,9 +57,9 @@ export const legalPages = {
       { h: "Information we collect", p: "Contact information you submit (name, email, phone, company), usage analytics from cookies and pixels, and any information you share during onboarding or engagement." },
       { h: "How we use information", p: "To respond to inquiries, deliver services, improve our website, send optional marketing communications (with your consent), and comply with legal obligations." },
       { h: "Sharing", p: "We do not sell your personal information. We share limited data with trusted subprocessors (hosting, analytics, CRM, email) under appropriate data-processing agreements." },
-      { h: "Your rights", p: "Depending on your jurisdiction (GDPR/CCPA/etc.), you may request access, correction, deletion, portability or objection. Email getourseo@gmail.com to exercise rights." },
+      { h: "Your rights", p: "Depending on your jurisdiction (GDPR/CCPA/etc.), you may request access, correction, deletion, portability or objection. Email info@conceptcrewagency.com to exercise rights." },
       { h: "Retention", p: "We retain information only as long as needed for the purposes described or as required by law." },
-      { h: "Contact", p: "Questions? Email getourseo@gmail.com." },
+      { h: "Contact", p: "Questions? Email info@conceptcrewagency.com." },
     ],
   ),
   terms: makeLegal(
@@ -83,7 +83,7 @@ export const legalPages = {
       { h: "Monthly retainers", p: "Retainer engagements can be cancelled with 15 days' written notice. Fees for the current month are non-refundable once work has commenced." },
       { h: "Project fees", p: "Website and one-time project deposits are non-refundable once work has begun. Milestone payments are non-refundable upon acceptance." },
       { h: "Ad spend", p: "Third-party ad spend is passed through and non-refundable once paid to platforms." },
-      { h: "Requesting a refund", p: "Email getourseo@gmail.com within 7 days of the disputed charge with your invoice and reason." },
+      { h: "Requesting a refund", p: "Email info@conceptcrewagency.com within 7 days of the disputed charge with your invoice and reason." },
     ],
   ),
   cookies: makeLegal(

@@ -22,4 +22,10 @@ describe("public search entity relationships", () => {
     expect(company.social.instagram).toBe("https://www.instagram.com/conceptcrewagency/");
     expect(organizationSchema.sameAs).toContain(company.social.instagram);
   });
+
+  test("public contact email is the official agency mailbox", () => {
+    expect(company.email).toBe("info@conceptcrewagency.com");
+    expect(organizationSchema.email).toBe("info@conceptcrewagency.com");
+    expect(organizationSchema.contactPoint[0].email).toBe("info@conceptcrewagency.com");
+  });
 });

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { services, caseStudies } from "@/lib/site-data";
 
-const BASE_URL = "https://getourseo.lovable.app";
+const BASE_URL = "https://conceptcrewagency.com";
 
 interface SitemapEntry {
   path: string;

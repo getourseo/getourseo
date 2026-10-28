@@ -157,7 +157,7 @@ export const auditUrl = createServerFn({ method: "POST" })
     let response: Response;
     try {
       response = await fetch(target.toString(), {
-        headers: { "user-agent": "GetOurSEO-Audit-Bot/1.0", accept: "text/html,*/*" },
+        headers: { "user-agent": "ConceptCrewAgency-Audit-Bot/1.0", accept: "text/html,*/*" },
         redirect: "follow",
       });
     } catch {

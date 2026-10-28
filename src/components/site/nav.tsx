@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/getourseo-logo.png.asset.json";
+import logoAsset from "@/assets/concept-crew-agency-logo.png.asset.json";
 
 const services = [
   { name: "Search Engine Optimization", slug: "seo" },
@@ -36,8 +36,8 @@ export function SiteNav() {
       }`}
     >
       <div className="container-x flex h-16 items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2 group" aria-label="Get Our SEO home">
-          <img src={logoAsset.url} alt="Get Our SEO logo" width={324} height={86} className="h-9 w-auto" />
+        <Link to="/" className="flex shrink-0 items-center gap-2 group" aria-label="Concept Crew Agency home">
+          <img src={logoAsset.url} alt="Concept Crew Agency logo" width={1512} height={497} className="h-auto w-40 object-contain" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">

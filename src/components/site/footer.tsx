@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube, Mail, Phone, MapPin } from "lucide-react";
-import logoAsset from "@/assets/getourseo-logo.png.asset.json";
+import logoAsset from "@/assets/concept-crew-agency-logo.png.asset.json";
 import { company } from "@/lib/site-data";
 
 export function SiteFooter() {
@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t bg-[color:var(--ink)] text-white/80">
       <div className="container-x py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <img src={logoAsset.url} alt="Get Our SEO logo" width={324} height={86} className="h-10 w-auto bg-white rounded-md px-2 py-1" />
+          <img src={logoAsset.url} alt="Concept Crew Agency logo" width={1512} height={497} className="h-auto w-64 max-w-full rounded-md bg-background px-2 py-1" />
           <p className="mt-4 max-w-sm text-sm">
             A global digital marketing & growth agency helping businesses rank higher,
             generate leads and scale revenue with data-driven strategies.
@@ -66,7 +66,7 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="container-x py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
-          <p>© {new Date().getFullYear()} GET OUR SEO. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Concept Crew Agency. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>

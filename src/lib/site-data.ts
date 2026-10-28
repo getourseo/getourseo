@@ -151,7 +151,7 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
       { title: "Pipeline Report", caption: "Organic-attributed pipeline in HubSpot, month over month." },
     ],
     testimonial: {
-      quote: "GetOurSEO transformed our organic channel from an afterthought into our #1 pipeline source. Genuinely strategic, not just executional.",
+      quote: "Concept Crew Agency transformed our organic channel from an afterthought into our #1 pipeline source. Genuinely strategic, not just executional.",
       name: "Priya Nair", role: "Head of Growth, NimbusOps",
     },
   },
@@ -425,14 +425,14 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
       { title: "CRM Leads", caption: "Lead volume and cost per lead trajectory." },
     ],
     testimonial: {
-      quote: "GetOurSEO turned our small firm into the most visible boutique practice in our region. Every partner has a full calendar.",
+      quote: "Concept Crew Agency turned our small firm into the most visible boutique practice in our region. Every partner has a full calendar.",
       name: "James Halden", role: "Partner, Halden & Ross Legal",
     },
   },
 };
 
 export const testimonials = [
-  { name: "Priya Nair", role: "Head of Growth, NimbusOps", quote: "GetOurSEO transformed our organic channel from an afterthought into our #1 pipeline source. Genuinely strategic, not just executional." },
+  { name: "Priya Nair", role: "Head of Growth, NimbusOps", quote: "Concept Crew Agency transformed our organic channel from an afterthought into our #1 pipeline source. Genuinely strategic, not just executional." },
   { name: "Daniel Whitfield", role: "Founder, Sable & Co.", quote: "The team scaled our paid accounts from $50k to $310k/mo without breaking ROAS. Rare combination of creative and analytical." },
   { name: "Aarav Mehta", role: "Marketing Director, BrightSmile", quote: "We went from invisible on Maps to owning the local pack in 4 cities. Calls have never been higher." },
   { name: "Sarah Klein", role: "CMO, Axon Analytics", quote: "They generated real enterprise pipeline in under 90 days. Their attribution and reporting is best-in-class." },
@@ -535,10 +535,10 @@ export const process6 = [
 
 // ============= Company / contact details (source: getourseo.com) =============
 export const company = {
-  name: "Get Our SEO",
-  legalName: "Get Our SEO",
-  shortName: "GetOurSEO",
-  tagline: "Get Our SEO Agency",
+  name: "Concept Crew Agency",
+  legalName: "Concept Crew Agency",
+  shortName: "Concept Crew Agency",
+  tagline: "Concept Crew Agency",
   url: "https://getourseo.com",
   email: "getourseo@gmail.com",
   phone: "+91 93198 36773",

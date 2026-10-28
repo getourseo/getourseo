@@ -16,9 +16,11 @@ import { company } from "@/lib/site-data";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact GetOurSEO — Book a Free Consultation" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Contact Concept Crew Agency — Book a Free Consultation" },
       { name: "description", content: "Get in touch for a free SEO audit, consultation or proposal. Reach us by phone, email, WhatsApp or web form. Global response within 4 business hours." },
-      { property: "og:title", content: "Contact GetOurSEO" },
+      { property: "og:title", content: "Contact Concept Crew Agency" },
       { property: "og:description", content: "Free audit, free consultation, free proposal." },
       { property: "og:url", content: "https://getourseo.lovable.app/contact" },
     ],

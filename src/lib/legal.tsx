@@ -4,9 +4,11 @@ function makeLegal(title: string, desc: string, path: string, content: { h: stri
   return {
     head: () => ({
       meta: [
-        { title: `${title} | GetOurSEO` },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { title: `${title} | Concept Crew Agency` },
         { name: "description", content: desc },
-        { property: "og:title", content: `${title} — GetOurSEO` },
+        { property: "og:title", content: `${title} — Concept Crew Agency` },
         { property: "og:description", content: desc },
         { property: "og:url", content: `https://getourseo.lovable.app${path}` },
         { name: "robots", content: "index, follow" },
@@ -36,7 +38,7 @@ export function LegalLayout({ title, content }: { title: string; content: { h: s
           </section>
         ))}
         <p className="text-sm text-muted-foreground pt-6 border-t">
-          This page is maintained by GetOurSEO. For questions, contact getourseo@gmail.com.
+          This page is maintained by Concept Crew Agency. For questions, contact getourseo@gmail.com.
         </p>
       </div>
     </>
@@ -46,10 +48,10 @@ export function LegalLayout({ title, content }: { title: string; content: { h: s
 export const legalPages = {
   privacy: makeLegal(
     "Privacy Policy",
-    "How GetOurSEO collects, uses, stores and protects your personal information.",
+    "How Concept Crew Agency collects, uses, stores and protects your personal information.",
     "/privacy",
     [
-      { h: "Introduction", p: "GetOurSEO (\"we\", \"our\", \"us\") respects your privacy. This policy describes how we collect and use your information when you visit our website or engage our services." },
+      { h: "Introduction", p: "Concept Crew Agency (\"we\", \"our\", \"us\") respects your privacy. This policy describes how we collect and use your information when you visit our website or engage our services." },
       { h: "Information we collect", p: "Contact information you submit (name, email, phone, company), usage analytics from cookies and pixels, and any information you share during onboarding or engagement." },
       { h: "How we use information", p: "To respond to inquiries, deliver services, improve our website, send optional marketing communications (with your consent), and comply with legal obligations." },
       { h: "Sharing", p: "We do not sell your personal information. We share limited data with trusted subprocessors (hosting, analytics, CRM, email) under appropriate data-processing agreements." },
@@ -60,20 +62,20 @@ export const legalPages = {
   ),
   terms: makeLegal(
     "Terms & Conditions",
-    "Terms governing the use of the GetOurSEO website and services.",
+    "Terms governing the use of the Concept Crew Agency website and services.",
     "/terms",
     [
       { h: "Acceptance", p: "By accessing our website or engaging our services, you agree to these Terms." },
       { h: "Services", p: "Specific deliverables, timelines and fees are defined in your signed Statement of Work or proposal, which supplements these Terms." },
-      { h: "Intellectual property", p: "All content on this website is owned by GetOurSEO and protected by copyright and trademark law." },
+      { h: "Intellectual property", p: "All content on this website is owned by Concept Crew Agency and protected by copyright and trademark law." },
       { h: "Client responsibilities", p: "Clients agree to provide timely feedback, required access and accurate information necessary for delivery." },
-      { h: "Limitation of liability", p: "To the fullest extent permitted by law, GetOurSEO's liability shall not exceed fees paid in the prior 3 months." },
+      { h: "Limitation of liability", p: "To the fullest extent permitted by law, Concept Crew Agency's liability shall not exceed fees paid in the prior 3 months." },
       { h: "Governing law", p: "These Terms are governed by the laws of the client's engaging office jurisdiction unless otherwise agreed in writing." },
     ],
   ),
   refund: makeLegal(
     "Refund Policy",
-    "Details on refunds, cancellations and money-back terms for GetOurSEO services.",
+    "Details on refunds, cancellations and money-back terms for Concept Crew Agency services.",
     "/refund",
     [
       { h: "Monthly retainers", p: "Retainer engagements can be cancelled with 15 days' written notice. Fees for the current month are non-refundable once work has commenced." },
@@ -84,7 +86,7 @@ export const legalPages = {
   ),
   cookies: makeLegal(
     "Cookie Policy",
-    "How GetOurSEO uses cookies and similar technologies on this website.",
+    "How Concept Crew Agency uses cookies and similar technologies on this website.",
     "/cookies",
     [
       { h: "What are cookies?", p: "Cookies are small text files placed on your device to remember information about your visit and improve your experience." },
@@ -94,7 +96,7 @@ export const legalPages = {
   ),
   disclaimer: makeLegal(
     "Disclaimer",
-    "General disclaimer regarding results, information and third-party references on the GetOurSEO website.",
+    "General disclaimer regarding results, information and third-party references on the Concept Crew Agency website.",
     "/disclaimer",
     [
       { h: "Results", p: "Marketing results depend on many factors including market, offer, budget and cooperation. Past results do not guarantee future performance." },

@@ -10,7 +10,8 @@ export const Route = createFileRoute("/services/$slug")({
     const service = services.find((s) => s.slug === params.slug);
     const details = serviceDetails[params.slug];
     if (!service || !details) throw notFound();
-    return { service, details };
+    const { icon: _icon, ...serializableService } = service;
+    return { service: serializableService, details };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -18,17 +19,17 @@ export const Route = createFileRoute("/services/$slug")({
     }
     const { service } = loaderData;
     const url = `https://getourseo.lovable.app/services/${service.slug}`;
-    const title = `${service.name} Services — ${service.short} Agency | GetOurSEO`;
+    const title = `${service.name} Services — ${service.short} Agency | Concept Crew Agency`;
     return {
       meta: [
         { title },
-        { name: "description", content: `${service.tagline} Expert ${service.name} (${service.short}) services from GetOurSEO — transparent pricing, senior specialists and measurable ROI.` },
-        { property: "og:title", content: `${service.name} — GetOurSEO` },
+        { name: "description", content: `${service.tagline} Expert ${service.name} (${service.short}) services from Concept Crew Agency — transparent pricing, senior specialists and measurable ROI.` },
+        { property: "og:title", content: `${service.name} — Concept Crew Agency` },
         { property: "og:description", content: service.tagline },
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: `${service.name} — GetOurSEO` },
+        { name: "twitter:title", content: `${service.name} — Concept Crew Agency` },
         { name: "twitter:description", content: service.tagline },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -54,7 +55,7 @@ export const Route = createFileRoute("/services/$slug")({
             serviceType: service.short,
             description: service.tagline,
             url,
-            provider: { "@type": "Organization", name: "GetOurSEO", url: "https://getourseo.lovable.app/" },
+            provider: { "@type": "Organization", name: "Concept Crew Agency", url: "https://getourseo.lovable.app/" },
             areaServed: ["IN", "US", "GB", "AE", "AU", "EU"],
           }),
         },
@@ -66,7 +67,8 @@ export const Route = createFileRoute("/services/$slug")({
 
 function ServicePage() {
   const { service, details } = Route.useLoaderData();
-  const Icon = service.icon;
+  const Icon = services.find((candidate) => candidate.slug === service.slug)?.icon;
+  if (!Icon) return null;
   const planKey = servicePricingKey[service.slug];
   const plans = planKey ? pricingPlans[planKey] : undefined;
 

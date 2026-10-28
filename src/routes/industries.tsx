@@ -15,10 +15,10 @@ export const Route = createFileRoute("/industries")({
       { name: "description", content: "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency." },
       { property: "og:title", content: "Industries — Concept Crew Agency" },
       { property: "og:description", content: "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency." },
-      { property: "og:url", content: "https://getourseo.lovable.app/industries" },
+      { property: "og:url", content: "https://conceptcrewagency.com/industries" },
     ],
     scripts: [jsonLdScript(pageSchema("/industries", "Industries | Concept Crew Agency", "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency.", "CollectionPage"))],
-    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/industries" }],
+    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/industries" }],
   }),
   component: Industries,
 });

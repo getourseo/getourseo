@@ -16,10 +16,10 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide." },
       { property: "og:title", content: "About Concept Crew Agency" },
       { property: "og:description", content: "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide." },
-      { property: "og:url", content: "https://getourseo.lovable.app/about" },
+      { property: "og:url", content: "https://conceptcrewagency.com/about" },
     ],
     scripts: [jsonLdScript(pageSchema("/about", "About Concept Crew Agency", "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide.", "AboutPage"))],
-    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/about" }],
+    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/about" }],
   }),
   component: About,
 });

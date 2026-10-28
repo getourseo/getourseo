@@ -19,7 +19,7 @@ export const Route = createFileRoute("/services/$slug")({
       return { meta: [{ title: "Service not found" }, { name: "robots", content: "noindex" }] };
     }
     const { service } = loaderData;
-    const url = `https://getourseo.lovable.app/services/${service.slug}`;
+    const url = `https://conceptcrewagency.com/services/${service.slug}`;
     const title = `${service.name} Services — ${service.short} Agency | Concept Crew Agency`;
     return {
       meta: [
@@ -42,8 +42,8 @@ export const Route = createFileRoute("/services/$slug")({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://getourseo.lovable.app/" },
-              { "@type": "ListItem", position: 2, name: "Services", item: "https://getourseo.lovable.app/services" },
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://conceptcrewagency.com/" },
+              { "@type": "ListItem", position: 2, name: "Services", item: "https://conceptcrewagency.com/services" },
               { "@type": "ListItem", position: 3, name: service.name, item: url },
             ],
           }),

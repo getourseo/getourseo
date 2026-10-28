@@ -16,10 +16,10 @@ export const Route = createFileRoute("/case-studies/")({
       { name: "description", content: "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website." },
       { property: "og:title", content: "Case Studies — Concept Crew Agency" },
       { property: "og:description", content: "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website." },
-      { property: "og:url", content: "https://getourseo.lovable.app/case-studies" },
+      { property: "og:url", content: "https://conceptcrewagency.com/case-studies" },
     ],
     scripts: [jsonLdScript(pageSchema("/case-studies", "Marketing Case Studies | Concept Crew Agency", "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website.", "CollectionPage"))],
-    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/case-studies" }],
+    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/case-studies" }],
   }),
   component: CaseStudies,
 });

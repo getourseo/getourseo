@@ -533,13 +533,13 @@ export const process6 = [
   { n: "06", t: "Reporting", d: "Transparent monthly reports tied to revenue." },
 ];
 
-// ============= Company / contact details (source: getourseo.com) =============
+// ============= Company / contact details (Concept Crew Agency) =============
 export const company = {
   name: "Concept Crew Agency",
   legalName: "Concept Crew Agency",
   shortName: "Concept Crew Agency",
   tagline: "Concept Crew Agency",
-  url: "https://getourseo.com",
+  url: "https://conceptcrewagency.com",
   email: "info@conceptcrewagency.com",
   phone: "+91 93198 36773",
   phoneHref: "tel:+919319836773",

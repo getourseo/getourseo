@@ -17,10 +17,10 @@ export const Route = createFileRoute("/pricing")({
       { name: "description", content: "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content." },
       { property: "og:title", content: "Pricing — Concept Crew Agency" },
       { property: "og:description", content: "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content." },
-      { property: "og:url", content: "https://getourseo.lovable.app/pricing" },
+      { property: "og:url", content: "https://conceptcrewagency.com/pricing" },
     ],
     scripts: [jsonLdScript(pageSchema("/pricing", "Digital Marketing Pricing | Concept Crew Agency", "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content.", "WebPage"))],
-    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/pricing" }],
+    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/pricing" }],
   }),
   component: Pricing,
 });

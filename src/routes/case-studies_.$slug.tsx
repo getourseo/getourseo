@@ -22,12 +22,12 @@ export const Route = createFileRoute("/case-studies_/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: detail.overview },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `https://getourseo.lovable.app/case-studies/${study.slug}` },
+        { property: "og:url", content: `https://conceptcrewagency.com/case-studies/${study.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: detail.overview },
       ],
-      links: [{ rel: "canonical", href: `https://getourseo.lovable.app/case-studies/${study.slug}` }],
+      links: [{ rel: "canonical", href: `https://conceptcrewagency.com/case-studies/${study.slug}` }],
       scripts: [
         jsonLdScript(pageSchema(`/case-studies/${study.slug}`, title, study.result)),
         {
@@ -36,9 +36,9 @@ export const Route = createFileRoute("/case-studies_/$slug")({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://getourseo.lovable.app/" },
-              { "@type": "ListItem", position: 2, name: "Case Studies", item: "https://getourseo.lovable.app/case-studies" },
-              { "@type": "ListItem", position: 3, name: study.client, item: `https://getourseo.lovable.app/case-studies/${study.slug}` },
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://conceptcrewagency.com/" },
+              { "@type": "ListItem", position: 2, name: "Case Studies", item: "https://conceptcrewagency.com/case-studies" },
+              { "@type": "ListItem", position: 3, name: study.client, item: `https://conceptcrewagency.com/case-studies/${study.slug}` },
             ],
           }),
         },

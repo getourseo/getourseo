@@ -23,7 +23,7 @@ import { Route as SeoAuditRouteImport } from './routes/seo-audit'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
-import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
+import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies_.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
@@ -98,7 +98,7 @@ const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
-  id: '/case-studies/$slug',
+  id: '/case-studies_/$slug',
   path: '/case-studies/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -166,7 +166,7 @@ export interface FileRoutesById {
   '/seo-audit': typeof SeoAuditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/case-studies_/$slug': typeof CaseStudiesSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -225,7 +225,7 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/sitemap.xml'
     | '/terms'
-    | '/case-studies/$slug'
+    | '/case-studies_/$slug'
     | '/services/$slug'
     | '/case-studies/'
     | '/services/'
@@ -351,8 +351,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/case-studies/$slug': {
-      id: '/case-studies/$slug'
+    '/case-studies_/$slug': {
+      id: '/case-studies_/$slug'
       path: '/case-studies/$slug'
       fullPath: '/case-studies/$slug'
       preLoaderRoute: typeof CaseStudiesSlugRouteImport

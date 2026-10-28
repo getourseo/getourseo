@@ -4,7 +4,7 @@ import { ArrowRight, ArrowLeft, CheckCircle2, Target, Lightbulb, Rocket, Trendin
 import { CtaBanner } from "@/components/site/section";
 import { caseStudies, caseStudyDetails } from "@/lib/site-data";
 
-export const Route = createFileRoute("/case-studies/$slug")({
+export const Route = createFileRoute("/case-studies_/$slug")({
   loader: ({ params }) => {
     const study = caseStudies.find((c) => c.slug === params.slug);
     const detail = caseStudyDetails[params.slug];

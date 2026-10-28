@@ -16,4 +16,9 @@ describe("public search entity relationships", () => {
     expect(script.children.includes("</script>")).toBe(false);
     expect(JSON.parse(script.children)).toEqual(value);
   });
+
+  test("organization lists the official Instagram profile among its social profiles", () => {
+    expect(company.social.instagram).toBe("https://www.instagram.com/conceptcrewagency/");
+    expect(organizationSchema.sameAs).toContain(company.social.instagram);
+  });
 });

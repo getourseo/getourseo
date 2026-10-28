@@ -57,7 +57,58 @@ function normalizeUrl(raw: string) {
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     throw new Error("Only http and https URLs can be audited.");
   }
+  assertPublicHost(parsed);
   return parsed;
+}
+
+function isPrivateIPv4(host: string) {
+  const m = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  const [a, b] = [Number(m[1]), Number(m[2])];
+  return (
+    a === 0 || a === 10 || a === 127 || a >= 224 ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    (a === 198 && (b === 18 || b === 19))
+  );
+}
+
+function assertPublicHost(url: URL) {
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  const blocked =
+    !host ||
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    host === "metadata.google.internal" ||
+    !host.includes(".") && !host.includes(":") ||
+    isPrivateIPv4(host) ||
+    /^\d+$/.test(host) ||
+    (host.includes(":") &&
+      (host === "::" || host === "::1" || /^(fc|fd|fe8|fe9|fea|feb)/.test(host) || host.startsWith("::ffff:")));
+  if (blocked || (url.port && !["80", "443"].includes(url.port))) {
+    throw new Error("Only public websites can be audited.");
+  }
+}
+
+async function safeFetch(start: URL): Promise<Response> {
+  let current = start;
+  for (let i = 0; i < 5; i++) {
+    assertPublicHost(current);
+    const res = await fetch(current.toString(), {
+      headers: { "user-agent": "ConceptCrewAgency-Audit-Bot/1.0", accept: "text/html,*/*" },
+      redirect: "manual",
+    });
+    const loc = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+    if (!loc) return res;
+    const next = new URL(loc, current);
+    if (next.protocol !== "https:" && next.protocol !== "http:") throw new Error("bad redirect");
+    current = next;
+  }
+  throw new Error("Too many redirects");
 }
 
 const attr = (tag: string, name: string) => {
@@ -156,10 +207,7 @@ export const auditUrl = createServerFn({ method: "POST" })
 
     let response: Response;
     try {
-      response = await fetch(target.toString(), {
-        headers: { "user-agent": "ConceptCrewAgency-Audit-Bot/1.0", accept: "text/html,*/*" },
-        redirect: "follow",
-      });
+      response = await safeFetch(target);
     } catch {
       throw new Error("We couldn't reach that URL. Check the address and try again.");
     }

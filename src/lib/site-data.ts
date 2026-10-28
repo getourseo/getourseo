@@ -551,7 +551,7 @@ export const company = {
   hours: "Mon–Sat · 10:00 AM – 7:00 PM IST",
   social: {
     facebook: "https://www.facebook.com/getourseo",
-    instagram: "https://www.instagram.com/getourseo/",
+    instagram: "https://www.instagram.com/conceptcrewagency/",
     linkedin: "https://www.linkedin.com/in/getourseo/",
     twitter: "https://twitter.com/getourseo",
     youtube: "https://www.youtube.com/channel/UC1D12Qsl-aBoALl6L6uVkwQ",

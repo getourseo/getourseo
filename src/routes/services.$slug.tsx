@@ -10,7 +10,8 @@ export const Route = createFileRoute("/services/$slug")({
     const service = services.find((s) => s.slug === params.slug);
     const details = serviceDetails[params.slug];
     if (!service || !details) throw notFound();
-    return { service, details };
+    const { icon: _icon, ...serializableService } = service;
+    return { service: serializableService, details };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -66,7 +67,8 @@ export const Route = createFileRoute("/services/$slug")({
 
 function ServicePage() {
   const { service, details } = Route.useLoaderData();
-  const Icon = service.icon;
+  const Icon = services.find((candidate) => candidate.slug === service.slug)?.icon;
+  if (!Icon) return null;
   const planKey = servicePricingKey[service.slug];
   const plans = planKey ? pricingPlans[planKey] : undefined;
 

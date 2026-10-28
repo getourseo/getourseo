@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight } from "lucide-react";
@@ -6,14 +7,17 @@ import { Section, CtaBanner } from "@/components/site/section";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Digital Marketing Insights | Concept Crew Agency" },
+      { name: "twitter:description", content: "SEO, PPC, AI search, content and analytics topics from Concept Crew Agency." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Blog — SEO, PPC, AI & Digital Marketing Insights | Concept Crew Agency" },
-      { name: "description", content: "Actionable SEO, PPC, AI, content and growth marketing insights from Concept Crew Agency's senior team." },
+      { name: "description", content: "SEO, PPC, AI search, content and analytics topics from Concept Crew Agency." },
       { property: "og:title", content: "Blog — Concept Crew Agency" },
-      { property: "og:description", content: "Growth insights from the Concept Crew Agency team." },
+      { property: "og:description", content: "SEO, PPC, AI search, content and analytics topics from Concept Crew Agency." },
       { property: "og:url", content: "https://getourseo.lovable.app/blog" },
     ],
+    scripts: [jsonLdScript(pageSchema("/blog", "Digital Marketing Insights | Concept Crew Agency", "SEO, PPC, AI search, content and analytics topics from Concept Crew Agency.", "CollectionPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/blog" }],
   }),
   component: Blog,

@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { useServerFn } from "@tanstack/react-start";
@@ -16,13 +17,13 @@ export const Route = createFileRoute("/seo-audit")({
       {
         name: "description",
         content:
-          "Run a free AI-powered SEO audit on any URL. Get an SEO health score, prioritized fixes with estimated traffic impact, and a downloadable report in seconds.",
+          "Analyze a webpage with the Concept Crew Agency AI SEO audit: on-page signals, prioritized recommendations and a downloadable report.",
       },
       { property: "og:title", content: "Free AI SEO Audit Tool — Instant Prioritized Fixes" },
       {
         property: "og:description",
         content:
-          "Analyze any page with AI: health score, prioritized fixes, estimated impact, and a downloadable SEO report.",
+          "Analyze a webpage with the Concept Crew Agency AI SEO audit: on-page signals, prioritized recommendations and a downloadable report.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://getourseo.lovable.app/seo-audit" },
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/seo-audit")({
       { name: "twitter:title", content: "Free AI SEO Audit Tool | Concept Crew Agency" },
       { name: "twitter:description", content: "Get an instant SEO health score and prioritized fixes for any URL." },
     ],
+    scripts: [jsonLdScript(pageSchema("/seo-audit", "Free AI SEO Audit | Concept Crew Agency", "Analyze a webpage with the Concept Crew Agency AI SEO audit: on-page signals, prioritized recommendations and a downloadable report.", "WebPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/seo-audit" }],
   }),
   component: SeoAuditPage,

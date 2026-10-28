@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight, CheckCircle2, Star, Sparkles, ShieldCheck, Users, Award, Globe2, TrendingUp } from "lucide-react";
@@ -11,14 +12,17 @@ import { services, stats, testimonials, clientLogos, process6, caseStudies } fro
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Concept Crew Agency | SEO & Digital Marketing" },
+      { name: "twitter:description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
-      { name: "description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { property: "og:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
-      { property: "og:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
+      { title: "Concept Crew Agency | SEO & Digital Marketing" },
+      { name: "description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
+      { property: "og:title", content: "Concept Crew Agency | SEO & Digital Marketing" },
+      { property: "og:description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
       { property: "og:url", content: "https://getourseo.lovable.app/" },
     ],
+    scripts: [jsonLdScript(pageSchema("/", "Concept Crew Agency | SEO & Digital Marketing", "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide.", "WebPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/" }],
   }),
   component: Home,
@@ -58,7 +62,7 @@ function Home() {
               <Sparkles className="h-3.5 w-3.5 text-accent" /> Trusted by 250+ brands worldwide
             </span>
             <h1 className="mt-6 text-4xl md:text-6xl font-bold font-display leading-[1.05] tracking-tight">
-              Rank Higher. <span className="text-gradient-brand">Grow Faster.</span>
+              Concept Crew <span className="text-gradient-brand">Agency</span>
             </h1>
             <p className="mt-5 text-lg text-muted-foreground max-w-xl">
               Concept Crew Agency is a global digital marketing agency helping businesses generate more leads,
@@ -152,7 +156,7 @@ function Home() {
               <h3 className="mt-5 text-lg font-semibold">{s.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{s.tagline}</p>
               <div className="mt-4 inline-flex items-center text-sm font-semibold text-brand group-hover:gap-2 transition-all gap-1">
-                Learn more <ArrowRight className="h-4 w-4" />
+                Explore {s.short} services <ArrowRight className="h-4 w-4" />
               </div>
             </Link>
           ))}

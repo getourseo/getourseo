@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { CheckCircle2, Check } from "lucide-react";
@@ -8,14 +9,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Digital Marketing Pricing | Concept Crew Agency" },
+      { name: "twitter:description", content: "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Pricing — SEO, PPC, Social, Web Plans | Concept Crew Agency" },
-      { name: "description", content: "Transparent pricing for SEO, PPC, Local SEO, social media, website development, performance marketing and content. Plans from $249/month." },
+      { name: "description", content: "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content." },
       { property: "og:title", content: "Pricing — Concept Crew Agency" },
-      { property: "og:description", content: "Simple, transparent plans built for every stage of growth." },
+      { property: "og:description", content: "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content." },
       { property: "og:url", content: "https://getourseo.lovable.app/pricing" },
     ],
+    scripts: [jsonLdScript(pageSchema("/pricing", "Digital Marketing Pricing | Concept Crew Agency", "Compare Concept Crew Agency plans for SEO, PPC, local SEO, social media, websites, performance marketing and content.", "WebPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/pricing" }],
   }),
   component: Pricing,

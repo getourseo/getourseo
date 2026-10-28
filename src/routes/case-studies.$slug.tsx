@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, ArrowLeft, CheckCircle2, Target, Lightbulb, Rocket, TrendingUp, Quote, Calendar, MapPin, Layers } from "lucide-react";
 import { CtaBanner } from "@/components/site/section";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
       ],
       links: [{ rel: "canonical", href: `https://getourseo.lovable.app/case-studies/${study.slug}` }],
       scripts: [
+        jsonLdScript(pageSchema(`/case-studies/${study.slug}`, title, study.result)),
         {
           type: "application/ld+json",
           children: JSON.stringify({

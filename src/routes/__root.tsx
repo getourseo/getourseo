@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import logoAsset from "@/assets/concept-crew-agency-logo.png.asset.json";
+import { agencyDescription, organizationSchema, websiteSchema, jsonLdScript } from "@/lib/seo";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/site/nav";
 import { SiteFooter } from "@/components/site/footer";
@@ -76,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
-      { name: "description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
+      { name: "description", content: agencyDescription },
       { name: "author", content: "Concept Crew Agency" },
       { property: "og:site_name", content: "Concept Crew Agency" },
       { property: "og:type", content: "website" },
@@ -85,8 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#0F52BA" },
       { property: "og:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { name: "twitter:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
-      { property: "og:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { name: "twitter:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
+      { property: "og:description", content: agencyDescription },
+      { name: "twitter:description", content: agencyDescription },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -95,44 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Concept Crew Agency",
-          url: "https://getourseo.com",
-          logo: `https://getourseo.lovable.app${logoAsset.url}`,
-          email: "getourseo@gmail.com",
-          telephone: "+91-9319836773",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "New Delhi",
-            addressCountry: "IN",
-            postalCode: "110043",
-          },
-          contactPoint: [
-            {
-              "@type": "ContactPoint",
-              telephone: "+91-9319836773",
-              email: "getourseo@gmail.com",
-              contactType: "customer service",
-              areaServed: "Worldwide",
-              availableLanguage: ["en", "hi"],
-            },
-          ],
-          description: "Global digital marketing agency: SEO, PPC, social media, websites, performance marketing.",
-          sameAs: [
-            "https://www.facebook.com/getourseo",
-            "https://www.instagram.com/getourseo/",
-            "https://www.linkedin.com/in/getourseo/",
-            "https://twitter.com/getourseo",
-            "https://www.youtube.com/channel/UC1D12Qsl-aBoALl6L6uVkwQ",
-          ],
-        }),
-      },
-    ],
+    scripts: [jsonLdScript(organizationSchema), jsonLdScript(websiteSchema)],
   }),
   shellComponent: RootShell,
   component: RootComponent,

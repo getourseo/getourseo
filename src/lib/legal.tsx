@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 function makeLegal(title: string, desc: string, path: string, content: { h: string; p: string }[]) {
@@ -13,6 +14,7 @@ function makeLegal(title: string, desc: string, path: string, content: { h: stri
         { property: "og:url", content: `https://getourseo.lovable.app${path}` },
         { name: "robots", content: "index, follow" },
       ],
+      scripts: [jsonLdScript(pageSchema(path, `${title} | Concept Crew Agency`, desc))],
       links: [{ rel: "canonical", href: `https://getourseo.lovable.app${path}` }],
     }),
     content,

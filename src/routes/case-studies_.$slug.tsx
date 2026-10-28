@@ -1,9 +1,10 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, ArrowLeft, CheckCircle2, Target, Lightbulb, Rocket, TrendingUp, Quote, Calendar, MapPin, Layers } from "lucide-react";
 import { CtaBanner } from "@/components/site/section";
 import { caseStudies, caseStudyDetails } from "@/lib/site-data";
 
-export const Route = createFileRoute("/case-studies/$slug")({
+export const Route = createFileRoute("/case-studies_/$slug")({
   loader: ({ params }) => {
     const study = caseStudies.find((c) => c.slug === params.slug);
     const detail = caseStudyDetails[params.slug];
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
       ],
       links: [{ rel: "canonical", href: `https://getourseo.lovable.app/case-studies/${study.slug}` }],
       scripts: [
+        jsonLdScript(pageSchema(`/case-studies/${study.slug}`, title, study.result)),
         {
           type: "application/ld+json",
           children: JSON.stringify({

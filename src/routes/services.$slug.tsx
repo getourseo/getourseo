@@ -1,3 +1,4 @@
+import { organizationId, pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Check } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/services/$slug")({
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
+        jsonLdScript({ ...pageSchema(`/services/${service.slug}`, `${service.name} | Concept Crew Agency`, service.tagline), mainEntity: { "@id": `${url}#service` } }),
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -51,11 +53,12 @@ export const Route = createFileRoute("/services/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
+            "@id": `${url}#service`,
             name: service.name,
             serviceType: service.short,
             description: service.tagline,
             url,
-            provider: { "@type": "Organization", name: "Concept Crew Agency", url: "https://getourseo.lovable.app/" },
+            provider: { "@id": organizationId },
             areaServed: ["IN", "US", "GB", "AE", "AU", "EU"],
           }),
         },
@@ -93,6 +96,14 @@ function ServicePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-12">
+        <div className="container-x max-w-4xl">
+          <h2 className="text-2xl font-semibold">What does {service.name.toLowerCase()} include?</h2>
+          <p className="mt-4 text-muted-foreground">Concept Crew Agency’s {service.short} service includes {details.deliverables.slice(0, 3).join(", ")}. The work follows a process of {details.process.map((step) => step.title.toLowerCase()).join(", ")}.</p>
+          <Link to="/contact" className="mt-4 inline-flex items-center gap-2 font-semibold text-brand">Discuss your {service.short} requirements <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

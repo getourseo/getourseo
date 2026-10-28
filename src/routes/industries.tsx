@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { Section, CtaBanner } from "@/components/site/section";
@@ -6,14 +7,17 @@ import { industries } from "@/lib/site-data";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Industries | Concept Crew Agency" },
+      { name: "twitter:description", content: "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Industries We Serve — Healthcare, SaaS, E-commerce & More | Concept Crew Agency" },
-      { name: "description", content: "Digital marketing expertise across healthcare, real estate, e-commerce, SaaS, finance, education, travel, restaurants, law, manufacturing and more." },
+      { name: "description", content: "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency." },
       { property: "og:title", content: "Industries — Concept Crew Agency" },
-      { property: "og:description", content: "40+ industries served across 6 continents." },
+      { property: "og:description", content: "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency." },
       { property: "og:url", content: "https://getourseo.lovable.app/industries" },
     ],
+    scripts: [jsonLdScript(pageSchema("/industries", "Industries | Concept Crew Agency", "Explore digital marketing services for healthcare, SaaS, ecommerce, real estate and other industries from Concept Crew Agency.", "CollectionPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/industries" }],
   }),
   component: Industries,

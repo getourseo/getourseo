@@ -1,20 +1,24 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { caseStudies } from "@/lib/site-data";
 
-export const Route = createFileRoute("/case-studies")({
+export const Route = createFileRoute("/case-studies/")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Marketing Case Studies | Concept Crew Agency" },
+      { name: "twitter:description", content: "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Case Studies — Real Growth Results | Concept Crew Agency" },
-      { name: "description", content: "See how Concept Crew Agency helped SaaS, DTC, healthcare, legal and enterprise brands drive traffic, pipeline and revenue with data-driven marketing." },
+      { name: "description", content: "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website." },
       { property: "og:title", content: "Case Studies — Concept Crew Agency" },
-      { property: "og:description", content: "Real clients, real revenue, real results." },
+      { property: "og:description", content: "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website." },
       { property: "og:url", content: "https://getourseo.lovable.app/case-studies" },
     ],
+    scripts: [jsonLdScript(pageSchema("/case-studies", "Marketing Case Studies | Concept Crew Agency", "Explore SEO, paid media, local search and conversion optimization case studies on the Concept Crew Agency website.", "CollectionPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/case-studies" }],
   }),
   component: CaseStudies,

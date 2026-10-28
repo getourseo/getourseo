@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -7,14 +8,17 @@ import { services } from "@/lib/site-data";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Digital Marketing Services | Concept Crew Agency" },
+      { name: "twitter:description", content: "Explore SEO, PPC, local SEO, social media, websites, content, email, CRO and analytics services from Concept Crew Agency." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Digital Marketing Services — SEO, PPC, Social, Web | Concept Crew Agency" },
-      { name: "description", content: "Full-service digital marketing: SEO, Local SEO, PPC, social media, websites, performance marketing, content, email, CRO and analytics — all under one roof." },
+      { name: "description", content: "Explore SEO, PPC, local SEO, social media, websites, content, email, CRO and analytics services from Concept Crew Agency." },
       { property: "og:title", content: "Services — Concept Crew Agency" },
-      { property: "og:description", content: "Every lever of digital growth, delivered by a senior team." },
+      { property: "og:description", content: "Explore SEO, PPC, local SEO, social media, websites, content, email, CRO and analytics services from Concept Crew Agency." },
       { property: "og:url", content: "https://getourseo.lovable.app/services" },
     ],
+    scripts: [jsonLdScript(pageSchema("/services", "Digital Marketing Services | Concept Crew Agency", "Explore SEO, PPC, local SEO, social media, websites, content, email, CRO and analytics services from Concept Crew Agency.", "CollectionPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/services" }],
   }),
   component: Services,

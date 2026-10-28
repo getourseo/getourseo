@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { useState } from "react";
@@ -16,14 +17,17 @@ import { company } from "@/lib/site-data";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "Contact Concept Crew Agency" },
+      { name: "twitter:description", content: "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact Concept Crew Agency — Book a Free Consultation" },
-      { name: "description", content: "Get in touch for a free SEO audit, consultation or proposal. Reach us by phone, email, WhatsApp or web form. Global response within 4 business hours." },
+      { name: "description", content: "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services." },
       { property: "og:title", content: "Contact Concept Crew Agency" },
-      { property: "og:description", content: "Free audit, free consultation, free proposal." },
+      { property: "og:description", content: "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services." },
       { property: "og:url", content: "https://getourseo.lovable.app/contact" },
     ],
+    scripts: [jsonLdScript(pageSchema("/contact", "Contact Concept Crew Agency", "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services.", "ContactPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/contact" }],
   }),
   component: Contact,

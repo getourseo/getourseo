@@ -1,3 +1,4 @@
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { CheckCircle2, Target, Users, Globe2, Heart, Zap } from "lucide-react";
@@ -7,14 +8,17 @@ import { stats } from "@/lib/site-data";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      { name: "twitter:title", content: "About Concept Crew Agency" },
+      { name: "twitter:description", content: "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "About Concept Crew Agency — Global Digital Marketing Agency" },
-      { name: "description", content: "Meet the team behind Concept Crew Agency. Our mission, values and 7+ years of driving measurable growth for brands across India, UK, US, UAE, Australia and Europe." },
+      { name: "description", content: "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide." },
       { property: "og:title", content: "About Concept Crew Agency" },
-      { property: "og:description", content: "A global growth agency built by senior marketers, engineers and creators." },
+      { property: "og:description", content: "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide." },
       { property: "og:url", content: "https://getourseo.lovable.app/about" },
     ],
+    scripts: [jsonLdScript(pageSchema("/about", "About Concept Crew Agency", "Meet Concept Crew Agency: our digital marketing approach, mission, values and services for businesses in India and worldwide.", "AboutPage"))],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/about" }],
   }),
   component: About,

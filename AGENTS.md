@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Use the shared CDN logo pointer in navigation, footer, and organization metadata; derive the favicon from the same supplied artwork so branding stays consistent.
+- Keep public structured data connected through shared Organization and WebSite identifiers in the browser-safe SEO helper; only describe visible content and never invent authors, dates, reviews, or credentials.

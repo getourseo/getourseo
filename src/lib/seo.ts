@@ -14,7 +14,7 @@ export const organizationSchema = {
   url: `${siteOrigin}/`,
   logo: `${siteOrigin}${logoAsset.url}`,
   description: agencyDescription,
-  email: "getourseo@gmail.com",
+  email: "info@conceptcrewagency.com",
   telephone: "+91-9319836773",
   address: {
     "@type": "PostalAddress",
@@ -25,7 +25,7 @@ export const organizationSchema = {
   contactPoint: [{
     "@type": "ContactPoint",
     telephone: "+91-9319836773",
-    email: "getourseo@gmail.com",
+    email: "info@conceptcrewagency.com",
     contactType: "customer service",
     availableLanguage: ["en", "hi"],
   }],

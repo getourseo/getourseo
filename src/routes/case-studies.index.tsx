@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Section, CtaBanner } from "@/components/site/section";
 import { caseStudies } from "@/lib/site-data";
 
-export const Route = createFileRoute("/case-studies")({
+export const Route = createFileRoute("/case-studies/")({
   head: () => ({
     meta: [
       { name: "twitter:title", content: "Marketing Case Studies | Concept Crew Agency" },

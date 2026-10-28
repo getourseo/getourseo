@@ -164,6 +164,22 @@ function Contact() {
                 </div>
               </div>
             </div>
+            <div className="rounded-2xl border bg-card p-6">
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Follow us</div>
+              <div className="mt-3 flex items-center gap-3">
+                {[
+                  { Icon: Facebook, href: company.social.facebook, label: "Facebook" },
+                  { Icon: Instagram, href: company.social.instagram, label: "Instagram" },
+                  { Icon: Linkedin, href: company.social.linkedin, label: "LinkedIn" },
+                  { Icon: Twitter, href: company.social.twitter, label: "Twitter" },
+                  { Icon: Youtube, href: company.social.youtube, label: "YouTube" },
+                ].map(({ Icon, href, label }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Concept Crew Agency on ${label}`} className="h-9 w-9 grid place-items-center rounded-full border bg-background transition hover:bg-brand hover:text-white">
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
             <div className="rounded-2xl gradient-brand p-6 text-white">
               <div className="text-xs uppercase tracking-widest text-white/70">Prefer to skip the form?</div>
               <p className="mt-2 font-semibold">Book a 30-min consultation directly on our calendar.</p>

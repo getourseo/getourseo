@@ -9,3 +9,10 @@
 - [x] Unify agency, website, page, and service structured data.
 - [x] Improve concise page summaries, descriptive links, and readable service answers.
 - [x] Verify crawler access, sitemap discovery, all 30 server-rendered pages, and the service-to-contact flow.
+
+# Google Search Console setup
+
+- [x] Check the linked Google account and existing property access.
+- [ ] Confirm a valid published sitemap and add the Google verification tag if needed.
+- [ ] Publish required changes with approval, verify ownership, and add the published property.
+- [ ] Submit the live sitemap to the verified property.

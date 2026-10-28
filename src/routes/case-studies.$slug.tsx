@@ -13,7 +13,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Case study not found" }, { name: "robots", content: "noindex" }] };
     const { study, detail } = loaderData;
-    const title = `${study.client} — ${detail.tagline} | GetOurSEO`;
+    const title = `${study.client} — ${detail.tagline} | Concept Crew Agency`;
     return {
       meta: [
         { title },

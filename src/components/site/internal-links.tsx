@@ -21,8 +21,8 @@ export const linkHub: Record<string, InternalLink> = {
   industries: { label: "Industries we serve", to: "/industries", desc: "Sector-specific playbooks for 40+ industries." },
   blog: { label: "SEO & marketing insights blog", to: "/blog", desc: "Playbooks on SEO, PPC, AI search and analytics." },
   audit: { label: "Free AI SEO audit tool", to: "/seo-audit", desc: "Score any URL and get prioritized fixes instantly." },
-  about: { label: "About our marketing agency", to: "/about", desc: "The team, mission and process behind GetOurSEO." },
-  contact: { label: "Contact GetOurSEO", to: "/contact", desc: "Book a free consultation with a senior strategist." },
+  about: { label: "About our marketing agency", to: "/about", desc: "The team, mission and process behind Concept Crew Agency." },
+  contact: { label: "Contact Concept Crew Agency", to: "/contact", desc: "Book a free consultation with a senior strategist." },
 };
 
 export function InternalLinks({

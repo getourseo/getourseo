@@ -6,10 +6,12 @@ import { Section, CtaBanner } from "@/components/site/section";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Blog — SEO, PPC, AI & Digital Marketing Insights | GetOurSEO" },
-      { name: "description", content: "Actionable SEO, PPC, AI, content and growth marketing insights from GetOurSEO's senior team." },
-      { property: "og:title", content: "Blog — GetOurSEO" },
-      { property: "og:description", content: "Growth insights from the GetOurSEO team." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Blog — SEO, PPC, AI & Digital Marketing Insights | Concept Crew Agency" },
+      { name: "description", content: "Actionable SEO, PPC, AI, content and growth marketing insights from Concept Crew Agency's senior team." },
+      { property: "og:title", content: "Blog — Concept Crew Agency" },
+      { property: "og:description", content: "Growth insights from the Concept Crew Agency team." },
       { property: "og:url", content: "https://getourseo.lovable.app/blog" },
     ],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/blog" }],

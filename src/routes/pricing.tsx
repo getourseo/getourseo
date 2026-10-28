@@ -8,9 +8,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Pricing — SEO, PPC, Social, Web Plans | GetOurSEO" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Pricing — SEO, PPC, Social, Web Plans | Concept Crew Agency" },
       { name: "description", content: "Transparent pricing for SEO, PPC, Local SEO, social media, website development, performance marketing and content. Plans from $249/month." },
-      { property: "og:title", content: "Pricing — GetOurSEO" },
+      { property: "og:title", content: "Pricing — Concept Crew Agency" },
       { property: "og:description", content: "Simple, transparent plans built for every stage of growth." },
       { property: "og:url", content: "https://getourseo.lovable.app/pricing" },
     ],

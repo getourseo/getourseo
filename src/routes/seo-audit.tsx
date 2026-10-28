@@ -12,7 +12,7 @@ import { auditUrl, type AuditResult, type AuditFix } from "@/lib/seo-audit.funct
 export const Route = createFileRoute("/seo-audit")({
   head: () => ({
     meta: [
-      { title: "Free AI SEO Audit Tool — Instant Prioritized Fixes | GetOurSEO" },
+      { title: "Free AI SEO Audit Tool — Instant Prioritized Fixes | Concept Crew Agency" },
       {
         name: "description",
         content:
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/seo-audit")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://getourseo.lovable.app/seo-audit" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Free AI SEO Audit Tool | GetOurSEO" },
+      { name: "twitter:title", content: "Free AI SEO Audit Tool | Concept Crew Agency" },
       { name: "twitter:description", content: "Get an instant SEO health score and prioritized fixes for any URL." },
     ],
     links: [{ rel: "canonical", href: "https://getourseo.lovable.app/seo-audit" }],
@@ -51,7 +51,7 @@ function scoreTone(score: number) {
 function buildReport(result: AuditResult) {
   const s = result.signals;
   const lines: string[] = [
-    "GETOURSEO — AI SEO AUDIT REPORT",
+    "Concept Crew Agency — AI SEO AUDIT REPORT",
     "=".repeat(60),
     `URL:        ${s.finalUrl}`,
     `Generated:  ${new Date(result.generatedAt).toLocaleString()}`,

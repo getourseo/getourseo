@@ -7,9 +7,11 @@ import { services } from "@/lib/site-data";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "Digital Marketing Services — SEO, PPC, Social, Web | GetOurSEO" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Digital Marketing Services — SEO, PPC, Social, Web | Concept Crew Agency" },
       { name: "description", content: "Full-service digital marketing: SEO, Local SEO, PPC, social media, websites, performance marketing, content, email, CRO and analytics — all under one roof." },
-      { property: "og:title", content: "Services — GetOurSEO" },
+      { property: "og:title", content: "Services — Concept Crew Agency" },
       { property: "og:description", content: "Every lever of digital growth, delivered by a senior team." },
       { property: "og:url", content: "https://getourseo.lovable.app/services" },
     ],

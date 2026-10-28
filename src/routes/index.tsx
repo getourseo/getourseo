@@ -11,9 +11,11 @@ import { services, stats, testimonials, clientLogos, process6, caseStudies } fro
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { name: "description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { property: "og:title", content: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
+      { property: "og:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { property: "og:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
       { property: "og:url", content: "https://getourseo.lovable.app/" },
     ],
@@ -32,7 +34,7 @@ const whyUs = [
 ];
 
 const faqs = [
-  { q: "How is GetOurSEO different from other agencies?", a: "We combine senior-level strategy with in-house execution across SEO, ads, content and web — with transparent, revenue-tied reporting. Most clients stay with us 2+ years." },
+  { q: "How is Concept Crew Agency different from other agencies?", a: "We combine senior-level strategy with in-house execution across SEO, ads, content and web — with transparent, revenue-tied reporting. Most clients stay with us 2+ years." },
   { q: "How long until I see results?", a: "PPC & CRO can move the needle within 30 days. SEO and content typically compound from months 3–6 onward." },
   { q: "Do you sign contracts?", a: "Yes, standard engagements are 3–6 months to give strategies time to work. No long lock-ins." },
   { q: "Do you work with global clients?", a: "Yes — India, UK, US, UAE, Australia and Europe. We staff across timezones for real-time collaboration." },
@@ -59,7 +61,7 @@ function Home() {
               Rank Higher. <span className="text-gradient-brand">Grow Faster.</span>
             </h1>
             <p className="mt-5 text-lg text-muted-foreground max-w-xl">
-              GetOurSEO is a global digital marketing agency helping businesses generate more leads,
+              Concept Crew Agency is a global digital marketing agency helping businesses generate more leads,
               scale revenue and dominate search with data-driven SEO, ads, websites and content.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -161,7 +163,7 @@ function Home() {
       <section className="py-20 bg-[color:var(--surface)]">
         <div className="container-x">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Why GetOurSEO</span>
+            <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Why Concept Crew Agency</span>
             <h2 className="mt-4 text-3xl md:text-5xl font-bold font-display">Everything you need. Nothing you don't.</h2>
             <p className="mt-4 text-muted-foreground">A senior team, a proven process, and reporting that ties everything back to revenue.</p>
           </div>

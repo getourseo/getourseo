@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import logoAsset from "@/assets/concept-crew-agency-logo.png.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/site/nav";
 import { SiteFooter } from "@/components/site/footer";
@@ -73,24 +74,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
+      { title: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { name: "description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { name: "author", content: "GetOurSEO" },
-      { property: "og:site_name", content: "GetOurSEO" },
+      { name: "author", content: "Concept Crew Agency" },
+      { property: "og:site_name", content: "Concept Crew Agency" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@getourseo" },
       { name: "theme-color", content: "#0F52BA" },
-      { property: "og:title", content: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
-      { name: "twitter:title", content: "GetOurSEO — Rank Higher. Grow Faster. Digital Marketing Agency" },
+      { property: "og:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
+      { name: "twitter:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { property: "og:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
       { name: "twitter:description", content: "Full-service digital marketing agency: SEO, PPC, social media, websites, performance marketing. Trusted by 250+ businesses across India, UK, US, UAE, Australia and Europe." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ac156787-c45e-41c5-8346-9c04a04ce787/id-preview-9f8a3c45--940889e6-d497-4ec8-8e81-e17c5c22c2cb.lovable.app-1785086025676.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ac156787-c45e-41c5-8346-9c04a04ce787/id-preview-9f8a3c45--940889e6-d497-4ec8-8e81-e17c5c22c2cb.lovable.app-1785086025676.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" },
@@ -101,9 +100,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "GetOurSEO",
+          name: "Concept Crew Agency",
           url: "https://getourseo.com",
-          logo: "https://getourseo.com/wp-content/uploads/2024/12/Untitled-design-3.png",
+          logo: `https://getourseo.lovable.app${logoAsset.url}`,
           email: "getourseo@gmail.com",
           telephone: "+91-9319836773",
           address: {

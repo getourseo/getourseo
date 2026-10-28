@@ -6,9 +6,11 @@ import { industries } from "@/lib/site-data";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Industries We Serve — Healthcare, SaaS, E-commerce & More | GetOurSEO" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Industries We Serve — Healthcare, SaaS, E-commerce & More | Concept Crew Agency" },
       { name: "description", content: "Digital marketing expertise across healthcare, real estate, e-commerce, SaaS, finance, education, travel, restaurants, law, manufacturing and more." },
-      { property: "og:title", content: "Industries — GetOurSEO" },
+      { property: "og:title", content: "Industries — Concept Crew Agency" },
       { property: "og:description", content: "40+ industries served across 6 continents." },
       { property: "og:url", content: "https://getourseo.lovable.app/industries" },
     ],

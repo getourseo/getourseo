@@ -7,9 +7,11 @@ import { stats } from "@/lib/site-data";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About GetOurSEO — Global Digital Marketing Agency" },
-      { name: "description", content: "Meet the team behind GetOurSEO. Our mission, values and 7+ years of driving measurable growth for brands across India, UK, US, UAE, Australia and Europe." },
-      { property: "og:title", content: "About GetOurSEO" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "About Concept Crew Agency — Global Digital Marketing Agency" },
+      { name: "description", content: "Meet the team behind Concept Crew Agency. Our mission, values and 7+ years of driving measurable growth for brands across India, UK, US, UAE, Australia and Europe." },
+      { property: "og:title", content: "About Concept Crew Agency" },
       { property: "og:description", content: "A global growth agency built by senior marketers, engineers and creators." },
       { property: "og:url", content: "https://getourseo.lovable.app/about" },
     ],
@@ -28,7 +30,7 @@ const values = [
 ];
 
 const timeline = [
-  { y: "2018", t: "Founded", d: "GetOurSEO opens with 3 founders and a passion for SEO." },
+  { y: "2018", t: "Founded", d: "Concept Crew Agency opens with 3 founders and a passion for SEO." },
   { y: "2019", t: "First 50 clients", d: "Cross India, UK and the US. Introduced our 6-step process." },
   { y: "2021", t: "Full-service pivot", d: "Added PPC, content, web dev and analytics under one roof." },
   { y: "2023", t: "Global expansion", d: "New teams in UAE, Australia and Europe." },
@@ -46,7 +48,7 @@ function About() {
             We don't sell marketing. <span className="text-gradient-brand">We build growth.</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            GetOurSEO is a global digital marketing & growth agency helping businesses generate more leads,
+            Concept Crew Agency is a global digital marketing & growth agency helping businesses generate more leads,
             increase revenue and dominate search. We work with startups, DTC brands, SaaS companies and enterprises
             across 40+ industries and 6 continents.
           </p>
@@ -132,7 +134,7 @@ function About() {
         </div>
       </section>
 
-      <InternalLinks keys={["services","caseStudies","industries","pricing","blog","contact"]} title="Get to know GetOurSEO" subtitle="More about how we work and the results we deliver." />
+      <InternalLinks keys={["services","caseStudies","industries","pricing","blog","contact"]} title="Get to know Concept Crew Agency" subtitle="More about how we work and the results we deliver." />
       <CtaBanner />
     </>
   );

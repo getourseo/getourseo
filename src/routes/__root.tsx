@@ -82,7 +82,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Concept Crew Agency" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@getourseo" },
       { name: "theme-color", content: "#0F52BA" },
       { property: "og:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },
       { name: "twitter:title", content: "Concept Crew Agency — Rank Higher. Grow Faster. Digital Marketing Agency" },

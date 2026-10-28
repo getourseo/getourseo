@@ -1,4 +1,5 @@
 import logoAsset from "@/assets/concept-crew-agency-logo.png.asset.json";
+import { company } from "@/lib/site-data";
 
 export const siteOrigin = "https://getourseo.lovable.app";
 export const organizationId = `${siteOrigin}/#organization`;
@@ -28,6 +29,7 @@ export const organizationSchema = {
     contactType: "customer service",
     availableLanguage: ["en", "hi"],
   }],
+  sameAs: Object.values(company.social),
 };
 
 export const websiteSchema = {

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, Phone, MessageCircle, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, MessageCircle, MapPin, Clock, Send, Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import { toast } from "sonner";
 import { Section } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
@@ -162,6 +162,22 @@ function Contact() {
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">Business hours</div>
                   <p className="text-sm">{company.hours}</p>
                 </div>
+              </div>
+            </div>
+            <div className="rounded-2xl border bg-card p-6">
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Follow us</div>
+              <div className="mt-3 flex items-center gap-3">
+                {[
+                  { Icon: Facebook, href: company.social.facebook, label: "Facebook" },
+                  { Icon: Instagram, href: company.social.instagram, label: "Instagram" },
+                  { Icon: Linkedin, href: company.social.linkedin, label: "LinkedIn" },
+                  { Icon: Twitter, href: company.social.twitter, label: "Twitter" },
+                  { Icon: Youtube, href: company.social.youtube, label: "YouTube" },
+                ].map(({ Icon, href, label }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Concept Crew Agency on ${label}`} className="h-9 w-9 grid place-items-center rounded-full border bg-background transition hover:bg-brand hover:text-white">
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
               </div>
             </div>
             <div className="rounded-2xl gradient-brand p-6 text-white">

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, Phone, MessageCircle, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, MessageCircle, MapPin, Clock, Send, Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import { toast } from "sonner";
 import { Section } from "@/components/site/section";
 import { Button } from "@/components/ui/button";

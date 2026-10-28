@@ -29,6 +29,7 @@ export const organizationSchema = {
     contactType: "customer service",
     availableLanguage: ["en", "hi"],
   }],
+  sameAs: Object.values(company.social),
 };
 
 export const websiteSchema = {

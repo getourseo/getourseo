@@ -8,13 +8,15 @@ export default defineTool({
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
+    const social = Object.entries(company.social).map(([network, url]) => `${network}=${url}`).join("; ");
     const info = {
       name: company.name, email: company.email, phone: company.phone, whatsapp: company.whatsapp,
       address: company.address, hours: company.hours, contactPage: "https://conceptcrewagency.com/contact",
+      social,
     };
     return {
       content: [{ type: "text", text: Object.entries(info).map(([k, v]) => `${k}: ${v}`).join("\n") }],
-      structuredContent: { contact: info },
+      structuredContent: { contact: info, socialProfiles: company.social },
     };
   },
 });

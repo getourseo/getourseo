@@ -6,6 +6,6 @@
 
 # AI search optimization
 
-- [ ] Unify agency, website, page, and service structured data.
-- [ ] Improve concise page summaries, descriptive links, and readable service answers.
-- [ ] Verify crawler access, sitemap discovery, and server-rendered content.
+- [x] Unify agency, website, page, and service structured data.
+- [x] Improve concise page summaries, descriptive links, and readable service answers.
+- [x] Verify crawler access, sitemap discovery, all 30 server-rendered pages, and the service-to-contact flow.

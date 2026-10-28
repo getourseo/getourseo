@@ -1,7 +1,7 @@
 import logoAsset from "@/assets/concept-crew-agency-logo.png.asset.json";
 import { company } from "@/lib/site-data";
 
-export const siteOrigin = "https://getourseo.lovable.app";
+export const siteOrigin = "https://conceptcrewagency.com";
 export const organizationId = `${siteOrigin}/#organization`;
 export const websiteId = `${siteOrigin}/#website`;
 export const agencyDescription = "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide.";

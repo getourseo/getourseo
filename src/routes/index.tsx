@@ -20,10 +20,10 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
       { property: "og:title", content: "Concept Crew Agency | SEO & Digital Marketing" },
       { property: "og:description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
-      { property: "og:url", content: "https://getourseo.lovable.app/" },
+      { property: "og:url", content: "https://conceptcrewagency.com/" },
     ],
     scripts: [jsonLdScript(pageSchema("/", "Concept Crew Agency | SEO & Digital Marketing", "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide.", "WebPage"))],
-    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/" }],
   }),
   component: Home,
 });

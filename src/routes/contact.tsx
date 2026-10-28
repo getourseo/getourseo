@@ -25,10 +25,10 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services." },
       { property: "og:title", content: "Contact Concept Crew Agency" },
       { property: "og:description", content: "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services." },
-      { property: "og:url", content: "https://getourseo.lovable.app/contact" },
+      { property: "og:url", content: "https://conceptcrewagency.com/contact" },
     ],
     scripts: [jsonLdScript(pageSchema("/contact", "Contact Concept Crew Agency", "Contact Concept Crew Agency by email, phone or WhatsApp to discuss SEO, advertising, content and website services.", "ContactPage"))],
-    links: [{ rel: "canonical", href: "https://getourseo.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/contact" }],
   }),
   component: Contact,
 });

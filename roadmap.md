@@ -1,5 +1,11 @@
 # Website rebrand
 
+# Reference-inspired website revamp
+
+- [ ] Refresh the shared visual system, navigation, footer, and all page presentation.
+- [ ] Rebuild the homepage around connected SEO, paid media, websites, and qualified leads.
+- [ ] Preserve public URLs and verify search metadata, structured data, and navigation on desktop and mobile.
+
 - [x] Replace the agency name in website copy, titles, metadata, legal pages, and audit reports.
 - [x] Install the supplied logo and matching favicon.
 - [x] Verify page branding and logo rendering across 16 pages and mobile navigation.

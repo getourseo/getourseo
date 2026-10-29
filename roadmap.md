@@ -2,6 +2,7 @@
 
 # Reference-inspired website revamp
 
+- [ ] Stop the Concept Crew redesign and restore the existing website; the user wants a separate new project instead.
 - [ ] Refresh the shared visual system, navigation, footer, and all page presentation.
 - [ ] Rebuild the homepage around connected SEO, paid media, websites, and qualified leads.
 - [ ] Preserve public URLs and verify search metadata, structured data, and navigation on desktop and mobile.

@@ -1,12 +1,5 @@
 # Website rebrand
 
-# Reference-inspired website revamp
-
-- [ ] Stop the Concept Crew redesign and restore the existing website; the user wants a separate new project instead.
-- [ ] Refresh the shared visual system, navigation, footer, and all page presentation.
-- [ ] Rebuild the homepage around connected SEO, paid media, websites, and qualified leads.
-- [ ] Preserve public URLs and verify search metadata, structured data, and navigation on desktop and mobile.
-
 - [x] Replace the agency name in website copy, titles, metadata, legal pages, and audit reports.
 - [x] Install the supplied logo and matching favicon.
 - [x] Verify page branding and logo rendering across 16 pages and mobile navigation.
@@ -23,3 +16,7 @@
 - [x] Add the primary domain's verification tag and correct sitemap discovery and entries for conceptcrewagency.com.
 - [x] Publish required changes with approval, verify ownership, and add the published property.
 - [x] Submit the live sitemap to the verified property.
+# Separate website project
+
+- [x] Stop the unwanted redesign and restore Concept Crew Agency's existing pages and design.
+- [ ] Build the Vantrex-inspired website in a separate new project — waiting for the user to create or remix a project and send the request there.

@@ -1,293 +1,71 @@
-import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { InternalLinks } from "@/components/site/internal-links";
-import { ArrowRight, CheckCircle2, Star, Sparkles, ShieldCheck, Users, Award, Globe2, TrendingUp } from "lucide-react";
-import heroImage from "@/assets/hero.jpg";
-import { Section, CtaBanner } from "@/components/site/section";
+import { ArrowUpRight, ArrowRight, Check, Search, MousePointerClick, Code2, ChartNoAxesCombined, Globe2, MapPin, ShieldCheck } from "lucide-react";
+import studioImage from "@/assets/agency-studio.jpg";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { services, stats, testimonials, clientLogos, process6, caseStudies } from "@/lib/site-data";
+import { Section, CtaBanner } from "@/components/site/section";
+import { services, process6 } from "@/lib/site-data";
+import { pageSchema, jsonLdScript } from "@/lib/seo";
 
+const title = "Digital Marketing Agency in India | Concept Crew Agency";
+const description = "Concept Crew Agency is a New Delhi digital marketing agency with seven years of experience in SEO, paid ads, content and conversion-focused websites.";
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { name: "twitter:title", content: "Concept Crew Agency | SEO & Digital Marketing" },
-      { name: "twitter:description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { title: "Concept Crew Agency | SEO & Digital Marketing" },
-      { name: "description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
-      { property: "og:title", content: "Concept Crew Agency | SEO & Digital Marketing" },
-      { property: "og:description", content: "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide." },
-      { property: "og:url", content: "https://conceptcrewagency.com/" },
-    ],
-    scripts: [jsonLdScript(pageSchema("/", "Concept Crew Agency | SEO & Digital Marketing", "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide.", "WebPage"))],
+    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { property: "og:url", content: "https://conceptcrewagency.com/" }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: title }, { name: "twitter:description", content: description }],
     links: [{ rel: "canonical", href: "https://conceptcrewagency.com/" }],
+    scripts: [jsonLdScript(pageSchema("/", title, description))],
   }),
   component: Home,
 });
 
-const whyUs = [
-  { icon: Award, t: "7+ Years Experience", d: "Battle-tested playbooks across 40+ industries." },
-  { icon: ShieldCheck, t: "White-hat, Google-safe", d: "Sustainable strategies, no shortcuts or PBNs." },
-  { icon: Users, t: "Dedicated Account Manager", d: "One point of contact, weekly syncs, always-on Slack." },
-  { icon: TrendingUp, t: "ROI-Focused Reporting", d: "Reports tied to revenue, not vanity metrics." },
-  { icon: Globe2, t: "Global Client Support", d: "Teams across IN, UK, US, UAE, AU and EU timezones." },
-  { icon: Sparkles, t: "Affordable & Transparent", d: "Clear pricing, flexible contracts, no surprises." },
+const pillars = [
+  { icon: Search, number: "01", title: "Be found.", text: "Connect with customers searching for what you do through technical SEO, local search and useful content.", slug: "seo" },
+  { icon: MousePointerClick, number: "02", title: "Build demand.", text: "Reach the right audiences with focused Google and social advertising, creative and landing pages.", slug: "ppc" },
+  { icon: Code2, number: "03", title: "Turn clicks into action.", text: "Give every visitor a clear next step with fast websites and conversion-focused experiences.", slug: "website-development" },
+  { icon: ChartNoAxesCombined, number: "04", title: "Know what works.", text: "Connect your campaigns to meaningful conversions with GA4, tracking and straightforward reporting.", slug: "analytics" },
 ];
-
 const faqs = [
-  { q: "How is Concept Crew Agency different from other agencies?", a: "We combine senior-level strategy with in-house execution across SEO, ads, content and web — with transparent, revenue-tied reporting. Most clients stay with us 2+ years." },
-  { q: "How long until I see results?", a: "PPC & CRO can move the needle within 30 days. SEO and content typically compound from months 3–6 onward." },
-  { q: "Do you sign contracts?", a: "Yes, standard engagements are 3–6 months to give strategies time to work. No long lock-ins." },
-  { q: "Do you work with global clients?", a: "Yes — India, UK, US, UAE, Australia and Europe. We staff across timezones for real-time collaboration." },
-  { q: "What's included in the free SEO audit?", a: "A full technical, on-page and off-page review, competitor gap analysis and a prioritized 90-day roadmap." },
+  { q: "What does Concept Crew Agency do?", a: "We are a digital marketing agency based in New Delhi, India. Our services include SEO, local SEO, paid advertising, social media, website development, performance marketing, content, email marketing, conversion optimization and analytics." },
+  { q: "How experienced is your agency?", a: "Concept Crew Agency has seven years of digital marketing agency experience. We combine search, advertising, content and website work in one coordinated strategy." },
+  { q: "Can SEO help a business appear in AI search?", a: "Clear, crawlable pages, accurate business information, useful original content and descriptive structured data help search systems understand your website. These foundations also support AI search discovery, but no agency can guarantee rankings or AI citations." },
+  { q: "How much do digital marketing services cost?", a: "Our pricing page lists the available service plans and their deliverables. The right investment depends on your goals, channels and project scope. Advertising media budgets are separate from management fees." },
+  { q: "How do I get started?", a: "Try our AI SEO audit for prioritized website recommendations, or email info@conceptcrewagency.com to discuss your business and the services you need." },
 ];
 
 function Home() {
-  return (
-    <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[color:var(--surface)]" />
-          <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-brand/20 blur-3xl" />
-          <div className="absolute top-40 -right-40 h-[500px] w-[500px] rounded-full bg-accent/20 blur-3xl" />
+  return <>
+    <section className="agency-hero">
+      <img src={studioImage} alt="Illustrative creative team collaborating on a website project" width={1920} height={1088} fetchPriority="high" className="agency-hero-image" />
+      <div className="agency-hero-shade" />
+      <div className="container-x agency-hero-content">
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-hero-muted"><span className="h-2 w-2 bg-cta" /> Independent agency. Connected thinking.</div>
+        <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.04] text-hero-foreground md:text-7xl">Concept Crew<br /><span className="text-cta">Agency.</span></h1>
+        <p className="mt-6 max-w-xl text-xl font-medium text-hero-foreground md:text-2xl">More visibility. Better leads.<br />Marketing that moves your business.</p>
+        <p className="mt-4 max-w-md text-base leading-relaxed text-hero-muted">Seven years of connecting SEO, paid media, content and websites into one focused growth strategy.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg" className="bg-cta text-cta-foreground hover:bg-cta/90"><Link to="/seo-audit">Get my free SEO audit <ArrowUpRight className="ml-3 h-4 w-4" /></Link></Button>
+          <Button asChild size="lg" variant="outline" className="border-hero-muted/50 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/contact">Let's talk growth <ArrowRight className="ml-3 h-4 w-4" /></Link></Button>
         </div>
+        <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs text-hero-muted"><span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-cta" /> New Delhi, India</span><span className="flex items-center gap-2"><Globe2 className="h-3.5 w-3.5 text-cta" /> Working worldwide</span><span className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-cta" /> Transparent reporting</span></div>
+      </div>
+      <div className="agency-hero-bottom container-x"><span>SEARCH → STRATEGY → CREATIVE → CONVERSION</span><span className="hidden md:block">ONE CREW. EVERY CHANNEL.</span></div>
+    </section>
 
-        <div className="container-x pt-14 md:pt-20 pb-16 md:pb-24 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1 text-xs font-semibold text-brand shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-accent" /> Trusted by 250+ brands worldwide
-            </span>
-            <h1 className="mt-6 text-4xl md:text-6xl font-bold font-display leading-[1.05] tracking-tight">
-              Concept Crew <span className="text-gradient-brand">Agency</span>
-            </h1>
-            <p className="mt-5 text-lg text-muted-foreground max-w-xl">
-              Concept Crew Agency is a global digital marketing agency helping businesses generate more leads,
-              scale revenue and dominate search with data-driven SEO, ads, websites and content.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-cta hover:bg-cta/90 text-cta-foreground rounded-full font-semibold px-6">
-                <Link to="/contact">Get Free SEO Audit <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full px-6">
-                <Link to="/contact">Book Free Consultation</Link>
-              </Button>
-            </div>
-            <div className="mt-8 flex items-center gap-4 text-sm text-muted-foreground">
-              <div className="flex -space-x-2">
-                {[...Array(4)].map((_, i) => (
-                  <div key={i} className="h-8 w-8 rounded-full border-2 border-background gradient-brand" />
-                ))}
-              </div>
-              <div>
-                <div className="flex text-accent">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
-                </div>
-                <span className="text-xs">4.9/5 · 180+ reviews</span>
-              </div>
-            </div>
-          </div>
+    <section className="border-b bg-background py-8"><div className="container-x flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><p className="max-w-xs text-sm text-muted-foreground">Built around the platforms<br /><strong className="font-medium text-foreground">your customers already use.</strong></p><div className="flex flex-wrap items-center gap-x-8 gap-y-4 font-display text-xl font-semibold"><span>Google Ads</span><span>Meta</span><span>Shopify</span><span>WordPress</span><span className="text-muted-foreground">GA4</span></div></div></section>
 
-          <div className="relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/5 animate-float">
-              <img src={heroImage} alt="Digital marketing growth dashboard visualization" width={1600} height={1200} className="w-full h-auto" />
-            </div>
-            <div className="absolute -left-6 bottom-8 glass rounded-2xl p-4 shadow-xl hidden md:block">
-              <div className="text-xs text-muted-foreground">Organic Traffic</div>
-              <div className="text-2xl font-bold text-brand">+312%</div>
-              <div className="text-[10px] text-cta font-semibold">↑ month-over-month</div>
-            </div>
-            <div className="absolute -right-4 top-8 glass rounded-2xl p-4 shadow-xl hidden md:block">
-              <div className="text-xs text-muted-foreground">Avg. ROAS</div>
-              <div className="text-2xl font-bold text-accent">6.8x</div>
-              <div className="text-[10px] text-cta font-semibold">↑ across paid channels</div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <Section eyebrow="The connected advantage" title={<>Not more marketing.<br /><span className="text-brand">Better-connected marketing.</span></>} subtitle="Your search strategy, ads and website shouldn't work in silos. We bring the pieces together around your business goals.">
+      <div className="grid gap-0 md:grid-cols-2 lg:grid-cols-4">{pillars.map(({ icon: Icon, number, title: name, text, slug }) => <Link key={slug} to="/services/$slug" params={{ slug }} className="growth-pillar group"><div className="flex items-center justify-between"><Icon className="h-7 w-7 text-brand" /><span className="font-mono text-xs text-muted-foreground">/{number}</span></div><h3 className="mt-8 text-xl font-semibold">{name}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p><ArrowUpRight className="mt-6 h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>)}</div>
+    </Section>
 
-      {/* STATS */}
-      <section className="py-12 bg-white border-y">
-        <div className="container-x grid grid-cols-2 md:grid-cols-6 gap-6 text-center">
-          {stats.map((s) => (
-            <div key={s.k}>
-              <div className="text-3xl md:text-4xl font-bold font-display text-brand">{s.v}</div>
-              <div className="mt-1 text-xs md:text-sm text-muted-foreground">{s.k}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+    <section className="bg-surface py-20"><div className="container-x"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><span className="section-eyebrow">Our expertise</span><h2 className="mt-4 text-4xl font-semibold md:text-5xl">Every channel.<br />One clear direction.</h2></div><Button asChild variant="outline"><Link to="/services">Explore our services <ArrowUpRight className="ml-3 h-4 w-4" /></Link></Button></div><div className="mt-12 grid gap-x-12 md:grid-cols-2">{services.map((service, index) => <Link key={service.slug} to="/services/$slug" params={{ slug: service.slug }} className="service-line group"><span className="font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span><div className="min-w-0"><h3 className="text-lg font-semibold group-hover:text-brand">{service.name}</h3><p className="mt-1 text-sm text-muted-foreground">{service.tagline}</p></div><ArrowUpRight className="h-5 w-5 shrink-0 text-brand" /></Link>)}</div></div></section>
 
-      {/* CLIENT LOGOS MARQUEE */}
-      <section className="py-10 overflow-hidden bg-[color:var(--surface)]">
-        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground mb-6">Trusted by growth-focused teams worldwide</p>
-        <div className="relative">
-          <div className="flex marquee gap-14 w-max whitespace-nowrap">
-            {[...clientLogos, ...clientLogos].map((l, i) => (
-              <span key={i} className="text-2xl font-display font-bold text-foreground/40 hover:text-foreground/80 transition">
-                {l}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+    <section className="search-section py-20"><div className="container-x grid gap-12 lg:grid-cols-2"><div><span className="section-eyebrow text-cta">Search is changing</span><h2 className="mt-5 text-4xl font-semibold text-hero-foreground md:text-5xl">Be understood.<br />Not just indexed.</h2><p className="mt-6 max-w-lg leading-relaxed text-hero-muted">From Google results to AI-generated answers, discovery starts with a website that clearly explains who you are, what you do and how you help.</p><Button asChild className="mt-8 bg-cta text-cta-foreground hover:bg-cta/90"><Link to="/seo-audit">Check your website <ArrowUpRight className="ml-3 h-4 w-4" /></Link></Button></div><div className="divide-y divide-hero-muted/20">{[{ n: "01", t: "A strong technical foundation", d: "Crawlable pages, fast experiences, clear page titles and logical internal links." }, { n: "02", t: "Content with a clear answer", d: "Helpful explanations, focused service pages and answers to genuine customer questions." }, { n: "03", t: "An identity search can connect", d: "Consistent business information and structured data that reflects the content on your pages." }].map(item => <div key={item.n} className="flex gap-5 py-6 first:pt-0"><span className="pt-1 font-mono text-xs text-cta">{item.n}</span><div><h3 className="text-xl font-medium text-hero-foreground">{item.t}</h3><p className="mt-2 text-sm leading-relaxed text-hero-muted">{item.d}</p></div></div>)}<p className="pt-5 text-xs leading-relaxed text-hero-muted">Rankings and AI citations depend on the search platform and competition; neither is guaranteed.</p></div></div></section>
 
-      {/* SERVICES */}
-      <Section
-        eyebrow="What we do"
-        title={<>Full-stack growth, <span className="text-gradient-brand">under one roof</span></>}
-        subtitle="From ranking on Google to running profitable ads and building fast websites — we handle every lever of digital growth."
-        center
-      >
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s) => (
-            <Link
-              key={s.slug}
-              to="/services/$slug"
-              params={{ slug: s.slug }}
-              className="group rounded-2xl border bg-card p-6 hover:shadow-xl hover:-translate-y-1 transition-all"
-            >
-              <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${s.color} text-white grid place-items-center`}>
-                <s.icon className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-semibold">{s.name}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.tagline}</p>
-              <div className="mt-4 inline-flex items-center text-sm font-semibold text-brand group-hover:gap-2 transition-all gap-1">
-                Explore {s.short} services <ArrowRight className="h-4 w-4" />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Section>
+    <Section eyebrow="How we work" title="Good growth starts with a plan." subtitle="A clear process from the first conversation to the next improvement."><div className="grid gap-x-10 gap-y-8 md:grid-cols-3">{process6.map(p => <div key={p.n} className="border-t pt-5"><span className="font-mono text-sm text-brand">{p.n}</span><h3 className="mt-3 text-xl font-semibold">{p.t}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.d}</p></div>)}</div></Section>
 
-      {/* WHY US */}
-      <section className="py-20 bg-[color:var(--surface)]">
-        <div className="container-x">
-          <div className="max-w-2xl mx-auto text-center">
-            <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Why Concept Crew Agency</span>
-            <h2 className="mt-4 text-3xl md:text-5xl font-bold font-display">Everything you need. Nothing you don't.</h2>
-            <p className="mt-4 text-muted-foreground">A senior team, a proven process, and reporting that ties everything back to revenue.</p>
-          </div>
-          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {whyUs.map(({ icon: Icon, t, d }) => (
-              <div key={t} className="rounded-2xl border bg-white p-6 hover:shadow-lg transition">
-                <div className="h-11 w-11 grid place-items-center rounded-xl bg-brand-soft text-brand">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 font-semibold text-lg">{t}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <section className="border-y bg-surface py-14"><div className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:items-center"><div className="flex items-end gap-4"><span className="font-display text-7xl font-semibold text-brand">7</span><span className="pb-2 text-sm text-muted-foreground">years of agency<br />experience</span></div><div><h2 className="text-3xl font-semibold">A crew invested in your next chapter.</h2><p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Based in New Delhi and working with businesses in India and worldwide, we bring search, creative and performance marketing together.</p><Link to="/about" className="mt-5 inline-flex items-center gap-2 font-semibold text-brand">Meet Concept Crew Agency <ArrowUpRight className="h-4 w-4" /></Link></div></div></section>
 
-      {/* PROCESS */}
-      <Section
-        eyebrow="Our process"
-        title={<>A proven 6-step growth engine</>}
-        subtitle="Predictable, transparent and repeatable. Here's exactly how we deliver results."
-        center
-      >
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {process6.map((p) => (
-            <div key={p.n} className="rounded-2xl border bg-card p-6 relative overflow-hidden">
-              <span className="absolute -top-4 -right-2 text-7xl font-black font-display text-brand/5">{p.n}</span>
-              <div className="text-sm font-semibold text-accent">{p.n}</div>
-              <h3 className="mt-2 text-xl font-semibold">{p.t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* CASE STUDIES PREVIEW */}
-      <section className="py-20 bg-[color:var(--surface)]">
-        <div className="container-x">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-            <div>
-              <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Case studies</span>
-              <h2 className="mt-4 text-3xl md:text-4xl font-bold font-display">Real results, real revenue.</h2>
-            </div>
-            <Button asChild variant="outline" className="rounded-full self-start">
-              <Link to="/case-studies">View all case studies <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {caseStudies.slice(0, 3).map((c) => (
-              <Card key={c.slug} className="overflow-hidden group hover:shadow-xl transition">
-                <div className="h-40 gradient-brand relative">
-                  <div className="absolute inset-0 grid place-items-center text-white/90 font-display font-bold text-xl px-6 text-center">{c.client}</div>
-                </div>
-                <CardContent className="p-6">
-                  <div className="text-xs text-muted-foreground">{c.industry}</div>
-                  <p className="mt-2 font-semibold">{c.result}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {c.metrics.map((m) => (
-                      <span key={m.k} className="text-xs bg-brand-soft text-brand rounded-full px-2.5 py-1 font-semibold">
-                        {m.k}: {m.v}
-                      </span>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <Section eyebrow="Testimonials" title="What our clients say" center>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {testimonials.slice(0, 3).map((t) => (
-            <div key={t.name} className="rounded-2xl border bg-card p-6">
-              <div className="flex text-accent">
-                {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
-              </div>
-              <p className="mt-4 text-foreground">"{t.quote}"</p>
-              <div className="mt-6 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full gradient-brand" />
-                <div>
-                  <div className="font-semibold text-sm">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">{t.role}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* PRICING TEASER */}
-      <section className="py-20 bg-[color:var(--surface)]">
-        <div className="container-x text-center max-w-2xl mx-auto">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-brand bg-brand-soft px-3 py-1 rounded-full">Simple pricing</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold font-display">Plans built for every stage</h2>
-          <p className="mt-4 text-muted-foreground">From $249/month for local businesses to enterprise growth programs — pick a plan and start scaling.</p>
-          <Button asChild size="lg" className="mt-8 rounded-full bg-brand hover:bg-brand/90 text-brand-foreground">
-            <Link to="/pricing">View all pricing <ArrowRight className="ml-2 h-4 w-4" /></Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <Section eyebrow="FAQ" title="Frequently asked questions" center>
-        <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={i} value={`i${i}`}>
-                <AccordionTrigger className="text-left font-semibold">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </Section>
-
-      <InternalLinks keys={["seo","ppc","localSeo","caseStudies","pricing","audit"]} title="Popular services & resources" subtitle="Start with the pages our clients visit most before booking a call." />
-      <CtaBanner />
-    </>
-  );
+    <Section eyebrow="Before we begin" title="Questions? Let's clear them up."><div className="grid gap-10 lg:grid-cols-[1fr_2fr]"><div><p className="text-muted-foreground">A straightforward starting point for your next marketing decision.</p><Link to="/pricing" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">See service pricing <ArrowRight className="h-4 w-4" /></Link></div><Accordion type="single" collapsible>{faqs.map((faq, index) => <AccordionItem key={faq.q} value={`faq-${index}`}><AccordionTrigger className="text-left text-base font-semibold">{faq.q}</AccordionTrigger><AccordionContent className="leading-relaxed text-muted-foreground">{faq.a}</AccordionContent></AccordionItem>)}</Accordion></div></Section>
+    <CtaBanner />
+  </>;
 }

@@ -2,7 +2,11 @@ import { pageSchema, jsonLdScript } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InternalLinks } from "@/components/site/internal-links";
 import { ArrowRight, CheckCircle2, Star, Sparkles, ShieldCheck, Users, Award, Globe2, TrendingUp } from "lucide-react";
-import heroImage from "@/assets/hero.jpg";
+import hero640 from "@/assets/hero-640.webp";
+import hero1024 from "@/assets/hero-1024.webp";
+import hero1600 from "@/assets/hero-1600.webp";
+const heroSrcSet = `${hero640} 640w, ${hero1024} 1024w, ${hero1600} 1600w`;
+const heroSizes = "(min-width: 1024px) 50vw, 100vw";
 import { Section, CtaBanner } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,7 +27,10 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://conceptcrewagency.com/" },
     ],
     scripts: [jsonLdScript(pageSchema("/", "Concept Crew Agency | SEO & Digital Marketing", "Concept Crew Agency provides SEO, PPC, content, social media and website services for businesses in India and worldwide.", "WebPage"))],
-    links: [{ rel: "canonical", href: "https://conceptcrewagency.com/" }],
+    links: [
+      { rel: "canonical", href: "https://conceptcrewagency.com/" },
+      { rel: "preload", as: "image", href: hero1024, imageSrcSet: heroSrcSet, imageSizes: heroSizes, fetchPriority: "high" },
+    ],
   }),
   component: Home,
 });
@@ -93,7 +100,7 @@ function Home() {
 
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/5 animate-float">
-              <img src={heroImage} alt="Digital marketing growth dashboard visualization" width={1600} height={1200} className="w-full h-auto" />
+              <img src={hero1024} srcSet={heroSrcSet} sizes={heroSizes} alt="Digital marketing growth dashboard visualization" width={1600} height={1200} fetchPriority="high" decoding="async" className="w-full h-auto aspect-[4/3]" />
             </div>
             <div className="absolute -left-6 bottom-8 glass rounded-2xl p-4 shadow-xl hidden md:block">
               <div className="text-xs text-muted-foreground">Organic Traffic</div>
